@@ -350,6 +350,7 @@
 
   // ---- Track-reveal loading screen → sales page ----
   function apcTrackLoad(url){
+    apcqLoadingMode=true; try{ parent.postMessage({apcqCollapse:1}, "*"); }catch(e){}
     var el=document.getElementById("apc-load");
     if(!el){
       el=document.createElement("div"); el.id="apc-load";
@@ -373,7 +374,8 @@
   }
 
   /* iframe auto-resize: tell the parent CF page our height continuously */
-  function apcqPostH(){ try{ parent.postMessage({apcqH:(document.documentElement.scrollHeight||document.body.scrollHeight)}, "*"); }catch(e){} }
+  var apcqLoadingMode=false;
+  function apcqPostH(){ if(apcqLoadingMode) return; try{ parent.postMessage({apcqH:(document.documentElement.scrollHeight||document.body.scrollHeight)}, "*"); }catch(e){} }
   setInterval(apcqPostH, 300); window.addEventListener("resize", apcqPostH); apcqPostH();
 
   render();
