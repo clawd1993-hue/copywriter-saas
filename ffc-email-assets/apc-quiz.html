@@ -45,7 +45,7 @@
     #apc-quiz .apc-pct{color:var(--apc-mut);font-size:.95rem;}
     #apc-quiz .apc-gauge{height:12px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:14px 0 4px;}
     #apc-quiz .apc-gauge > i{display:block;height:100%;border-radius:99px;
-      background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .6s ease;}
+      background:linear-gradient(90deg,#f59e0b,#ef4444);width:0;transition:width 1s cubic-bezier(.22,1,.36,1);}
     #apc-quiz .apc-ins{list-style:none;padding:0;margin:20px 0;}
     #apc-quiz .apc-ins li{background:#f8fafc;border:1px solid var(--apc-line);border-radius:10px;
       padding:12px 14px;margin:0 0 10px;font-size:.96rem;}
@@ -307,7 +307,7 @@
     qs("#apc-bandText").textContent=band;
     qs("#apc-bandText").className="apc-band "+cls;
     qs("#apc-pctText").textContent="Risk score: "+pct+" / 100";
-    setTimeout(function(){ qs("#apc-gaugeFill").style.width=pct+"%"; },60);
+    setTimeout(function(){ qs("#apc-gaugeFill").style.width=pct+"%"; },220);
 
     // dynamic insight bullets
     var ins=[];
