@@ -351,6 +351,7 @@
   // ---- Track-reveal loading screen → sales page ----
   function apcTrackLoad(url){
     apcqLoadingMode=true; try{ parent.postMessage({apcqCollapse:1}, "*"); }catch(e){}
+      try{ ["apc-sales-top.html","apcs-parent.js","apc-lifestyle-top.webp","apc-lifestyle.webp","apc-bundle.webp"].forEach(function(u){ fetch("https://facelessreelslab-assets.onrender.com/"+u,{cache:"force-cache"}).catch(function(){}); }); }catch(e){}
     var el=document.getElementById("apc-load");
     if(!el){
       el=document.createElement("div"); el.id="apc-load";
