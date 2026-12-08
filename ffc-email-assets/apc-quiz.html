@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI-Proof Career Quiz</title><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>
+<!--
+  AI-PROOF CAREER CHALLENGE — EMBEDDABLE QUIZ
+  Paste this ENTIRE block into a ClickFunnels "Custom JS/HTML" element.
+  Self-contained: no external files, no libraries. Scoped styles (won't fight your theme).
+
+  ====== EDIT THESE 2 THINGS ======
+  1. CHECKOUT_URL below = where the $6.95 button sends them.
+  2. Colors in :root (optional) to match your brand.
+  =================================
+-->
+<div id="apc-quiz" class="apc-quiz">
+  <style>
+    #apc-quiz{--apc-bg:#f1f5f9;--apc-card:#ffffff;--apc-ink:#0f172a;--apc-mut:#64748b;
+      --apc-accent:#2563eb;--apc-accent2:#1d4ed8;--apc-red:#dc2626;--apc-amber:#d97706;
+      --apc-line:#e2e8f0;--apc-radius:14px;
+      max-width:620px;margin:0 auto;padding:4px;color:var(--apc-ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.5;box-sizing:border-box;}
+    #apc-quiz *,#apc-quiz *::before,#apc-quiz *::after{box-sizing:border-box;}
+    #apc-quiz .apc-card{background:var(--apc-card);border:1px solid var(--apc-line);
+      border-radius:var(--apc-radius);padding:26px 24px;box-shadow:0 6px 24px rgba(15,23,42,.08);}
+    #apc-quiz .apc-head{text-align:center;margin-bottom:20px;}
+    #apc-quiz .apc-h1{font-size:1.5rem;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;}
+    #apc-quiz .apc-sub{color:var(--apc-mut);font-size:.98rem;margin:0;}
+    #apc-quiz .apc-bar{height:8px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:18px 0 22px;}
+    #apc-quiz .apc-bar > i{display:block;height:100%;width:0;border-radius:99px;
+      background:linear-gradient(90deg,var(--apc-accent),var(--apc-accent2));transition:width .35s ease;}
+    #apc-quiz .apc-qn{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--apc-mut);margin:0 0 6px;}
+    #apc-quiz .apc-q{font-size:1.2rem;font-weight:700;margin:0 0 18px;}
+    #apc-quiz .apc-opt{display:block;width:100%;text-align:left;background:#f8fafc;color:var(--apc-ink);
+      border:1px solid var(--apc-line);border-radius:12px;padding:14px 16px;margin:0 0 10px;
+      font-size:1rem;cursor:pointer;transition:all .15s ease;}
+    #apc-quiz .apc-opt:hover{border-color:var(--apc-accent);background:#eff4ff;transform:translateY(-1px);}
+    #apc-quiz .apc-opt:active{transform:translateY(0);}
+    #apc-quiz .apc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+    #apc-quiz .apc-back{background:none;border:none;color:var(--apc-mut);cursor:pointer;font-size:.9rem;padding:8px 0;}
+    #apc-quiz .apc-back:hover{color:var(--apc-ink);}
+    #apc-quiz .apc-back[disabled]{opacity:.3;cursor:default;}
+    /* result */
+    #apc-quiz .apc-score{text-align:center;margin:4px 0 20px;}
+    #apc-quiz .apc-band{font-size:2.4rem;font-weight:900;letter-spacing:-.02em;margin:4px 0;}
+    #apc-quiz .apc-band.red{color:var(--apc-red);}
+    #apc-quiz .apc-band.amber{color:var(--apc-amber);}
+    #apc-quiz .apc-pct{color:var(--apc-mut);font-size:.95rem;}
+    #apc-quiz .apc-gauge{height:12px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:14px 0 4px;}
+    #apc-quiz .apc-gauge > i{display:block;height:100%;border-radius:99px;
+      background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .6s ease;}
+    #apc-quiz .apc-ins{list-style:none;padding:0;margin:20px 0;}
+    #apc-quiz .apc-ins li{background:#f8fafc;border:1px solid var(--apc-line);border-radius:10px;
+      padding:12px 14px;margin:0 0 10px;font-size:.96rem;}
+    #apc-quiz .apc-ins li b{color:var(--apc-accent);}
+    /* income path */
+    #apc-quiz .apc-path{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px;margin:22px 0;
+      color:#fff;background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 45%,#16a34a 110%);
+      box-shadow:0 12px 32px rgba(37,99,235,.28);}
+    #apc-quiz .apc-path::after{content:"";position:absolute;top:-40%;right:-10%;width:220px;height:220px;
+      background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);pointer-events:none;}
+    #apc-quiz .apc-path-lbl{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin:0 0 4px;}
+    #apc-quiz .apc-path-name{font-size:clamp(1.3rem,5.6vw,1.6rem);font-weight:900;margin:0 0 10px;letter-spacing:-.015em;line-height:1.12;}
+    #apc-quiz .apc-path-pay{display:inline-block;font-size:1.5rem;font-weight:900;
+      background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:10px;
+      padding:6px 14px;margin:0 0 6px;}
+    #apc-quiz .apc-path-payc{font-size:.85rem;opacity:.92;margin:0 0 14px;}
+    #apc-quiz .apc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+    #apc-quiz .apc-chip{font-size:.82rem;font-weight:800;background:rgba(255,255,255,.17);
+      border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 12px;white-space:nowrap;}
+    @keyframes apcShine{0%{transform:translateX(-120%) rotate(8deg);}100%{transform:translateX(320%) rotate(8deg);}}
+    #apc-quiz .apc-path-pay{position:relative;overflow:hidden;}
+    #apc-quiz .apc-path-pay::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+      animation:apcShine 2.6s ease-in-out infinite;}
+    #apc-quiz .apc-path-why{list-style:none;padding:0;margin:0;}
+    #apc-quiz .apc-path-why li{position:relative;padding:0 0 0 26px;margin:0 0 9px;font-size:.95rem;line-height:1.45;}
+    #apc-quiz .apc-path-why li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;
+      color:#bbf7d0;}
+    #apc-quiz .apc-path-tag{margin:14px 0 0;font-size:.9rem;font-weight:700;opacity:.97;}
+    /* turn: fear -> solution */
+    #apc-quiz .apc-turn{text-align:center;margin:28px 0 8px;padding-top:24px;border-top:1px solid var(--apc-line);}
+    #apc-quiz .apc-turn-eyebrow{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.1em;
+      color:#16a34a;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:99px;padding:5px 13px;margin-bottom:12px;}
+    #apc-quiz .apc-turn-h{font-size:1.35rem;font-weight:900;margin:0 0 6px;letter-spacing:-.01em;}
+    #apc-quiz .apc-turn-p{color:var(--apc-mut);font-size:.98rem;margin:0;}
+    #apc-quiz .apc-pitch{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin:18px 0;font-size:.98rem;}
+    #apc-quiz .apc-cta{display:block;width:100%;text-align:center;text-decoration:none;
+      background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;font-weight:800;font-size:1.15rem;
+      padding:16px;border-radius:12px;border:none;cursor:pointer;transition:transform .12s ease;}
+    #apc-quiz .apc-cta:hover{transform:translateY(-2px);}
+    #apc-quiz .apc-fine{text-align:center;color:var(--apc-mut);font-size:.82rem;margin-top:12px;}
+    #apc-quiz .apc-hidden{display:none;}
+    /* analyzing interstitial */
+    #apc-quiz .apc-analyze{text-align:center;padding:16px 0 8px;}
+    #apc-quiz .apc-spin{width:56px;height:56px;border-radius:50%;margin:8px auto 4px;
+      border:5px solid #e2e8f0;border-top-color:var(--apc-accent);animation:apcSpin .8s linear infinite;}
+    @keyframes apcSpin{to{transform:rotate(360deg);}}
+    #apc-quiz .apc-astatus{font-size:1.08rem;font-weight:700;margin:18px 0 0;min-height:1.5em;transition:opacity .2s;}
+    #apc-quiz .apc-readyicon{font-size:2.8rem;margin:2px 0 8px;animation:apcPop .4s ease;}
+    @keyframes apcPop{0%{transform:scale(.4);opacity:0;}100%{transform:scale(1);opacity:1;}}
+    #apc-quiz .apc-readyh{font-size:1.55rem;font-weight:900;margin:0 0 6px;}
+    #apc-quiz .apc-readyp{color:var(--apc-mut);font-size:.95rem;margin:0 0 20px;}
+    @media(max-width:480px){#apc-quiz .apc-h1{font-size:1.25rem;}#apc-quiz .apc-q{font-size:1.08rem;}}
+  </style>
+  <style>
+    /* track-reveal loading screen (fires on the $6.95 CTA, before the sales page) */
+    #apc-load{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;
+      background:#f1f5f9;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
+    #apc-load.show{display:flex;}
+    #apc-load .box{max-width:420px;width:100%;text-align:center;}
+    #apc-load .spin{width:56px;height:56px;border-radius:50%;margin:0 auto 20px;border:5px solid #e2e8f0;border-top-color:#2563eb;animation:apcLoadSpin .8s linear infinite;}
+    @keyframes apcLoadSpin{to{transform:rotate(360deg);}}
+    /* ⬇️ PLACEHOLDER logo mark — swap for the real brand logo when ready */
+    #apc-load .logo{width:76px;height:76px;border-radius:20px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;
+      font-size:2.1rem;background:linear-gradient(135deg,#1d4ed8,#2563eb 45%,#16a34a);
+      box-shadow:0 16px 36px -8px rgba(37,84,235,.5);animation:apcLogoPulse 1.6s ease-in-out infinite;}
+    @keyframes apcLogoPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+    #apc-load .st{font-size:1.1rem;font-weight:700;color:#0f172a;min-height:1.5em;transition:opacity .2s;}
+    #apc-load .bar{height:8px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:20px auto 0;max-width:300px;}
+    #apc-load .bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2563eb,#16a34a);transition:width 1.1s ease;}
+    #apc-load .reveal{display:none;animation:apcLoadPop .4s ease;}
+    @keyframes apcLoadPop{0%{transform:scale(.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+    #apc-load .check{font-size:3rem;margin-bottom:4px;}
+    #apc-load .k{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#16a34a;margin-bottom:8px;}
+    #apc-load .role{font-size:1.75rem;font-weight:900;letter-spacing:-.01em;margin-bottom:12px;
+      background:linear-gradient(135deg,#1d4ed8,#16a34a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+    #apc-load .go{color:#64748b;font-size:.95rem;}
+  </style>
+
+  <!-- QUESTION SCREEN -->
+  <div class="apc-card" id="apc-quizScreen">
+    <div class="apc-head">
+      <h2 class="apc-h1">Get Your Risk Score<br>&amp; Personalized AI-Proof Plan</h2>
+      <p class="apc-sub">2-minute quiz. Get your personalized<br>30-day AI-Proof plan at the end.</p>
+    </div>
+    <div class="apc-bar"><i id="apc-prog"></i></div>
+    <p class="apc-qn" id="apc-qn">Question 1 of 12</p>
+    <h3 class="apc-q" id="apc-qtext"></h3>
+    <div id="apc-opts"></div>
+    <div class="apc-nav">
+      <button class="apc-back" id="apc-back" disabled>&larr; Back</button>
+    </div>
+  </div>
+
+  <!-- ANALYZING SCREEN -->
+  <div class="apc-card apc-hidden" id="apc-analyzeScreen">
+    <div class="apc-analyze">
+      <div id="apc-analyzeRun">
+        <div class="apc-spin"></div>
+        <div class="apc-bar"><i id="apc-aprog"></i></div>
+        <p class="apc-astatus" id="apc-astatus">Analyzing your answers…</p>
+      </div>
+      <div class="apc-hidden" id="apc-ready">
+        <div class="apc-readyicon">🎉</div>
+        <h3 class="apc-readyh">Your results are ready!</h3>
+        <p class="apc-readyp">Your AI risk score + personalized 2030 Income Path are locked in.</p>
+        <button class="apc-cta" id="apc-reveal">See My Results &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="apc-card apc-hidden" id="apc-resultScreen">
+    <div class="apc-score">
+      <p class="apc-sub" style="margin-bottom:2px;">Your AI Replacement Risk is</p>
+      <div class="apc-band red" id="apc-bandText">URGENT</div>
+      <div class="apc-gauge"><i id="apc-gaugeFill"></i></div>
+      <p class="apc-pct" id="apc-pctText"></p>
+    </div>
+    <ul class="apc-ins" id="apc-insights"></ul>
+
+    <!-- TURN: fear -> solution -->
+    <div class="apc-turn">
+      <span class="apc-turn-eyebrow">THE GOOD NEWS 🎉</span>
+      <h3 class="apc-turn-h">You don't need to panic — you need a plan.</h3>
+      <p class="apc-turn-p">Based on your answers, here's the path that turns your exact skills into AI-proof income 👇</p>
+    </div>
+
+    <!-- 2030 INCOME PATH -->
+    <div class="apc-path">
+      <p class="apc-path-lbl">Your 2030 Income Path</p>
+      <div class="apc-path-name" id="apc-pathName">Customer Acquisition Specialist</div>
+      <div class="apc-path-pay" id="apc-pathPay">💰 Avg. Earnings: $200/day</div>
+      <p class="apc-path-payc">scaling to $120,000–$200,000/yr · built on skills you already have</p>
+      <div class="apc-chips">
+        <span class="apc-chip">⚡ Learn in ~30 days</span>
+        <span class="apc-chip">🧠 No degree needed</span>
+        <span class="apc-chip">💻 100% remote</span>
+        <span class="apc-chip">🔰 Beginner-friendly</span>
+      </div>
+      <ul class="apc-path-why" id="apc-pathWhy"></ul>
+      <p class="apc-path-tag" id="apc-pathTag">👉 You don't need years of school. Just a simple 30-day plan — and you start this week.</p>
+    </div>
+
+    <div class="apc-pitch">
+      Based on your answers, I've mapped exactly what to do over the next <b>30 days</b> to lower your risk
+      and grow your earning power. Unlock your full breakdown + personalized 30-Day Plan below.
+    </div>
+    <a class="apc-cta" id="apc-cta" href="#">Unlock My 30-Day Plan &rarr;</a>
+    <p class="apc-fine">30-minute "10x clearer or refund" guarantee.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ====== EDIT ME: where the $6.95 button goes ======
+  var CHECKOUT_URL = "https://YOUR-CLICKFUNNELS-CHECKOUT-URL-HERE";
+  // ===================================================
+
+  // Each option: [label, riskPoints]. Higher points = more at-risk.
+  var QUESTIONS = [
+    {q:"What best describes your current role?", o:[
+      ["Admin / coordination",4],["Customer support / service",4],["Marketing / sales / copy",3],
+      ["Finance / accounting / data",3],["Operations / project mgmt",2],
+      ["Technical (eng / data / IT)",1],["Other white-collar",3]]},
+    {q:"How repetitive are your day-to-day tasks?", o:[
+      ["Mostly copy-paste / templates",4],["A mix",3],["Mostly custom problem-solving",1],
+      ["Senior strategy / leadership",0]]},
+    {q:"How often do you already use AI tools for work?", o:[
+      ["Never",4],["A few times a month",3],["A few times a week",2],
+      ["Daily",1],["Multiple hours a day",0]]},
+    {q:"Which statement feels most true about AI and your job?", o:[
+      ["It will probably replace my role",4],["It will change my role a lot",3],
+      ["It will help me work faster",1],["Not sure",3]]},
+    {q:"If you lost your job in the next 12 months, how long could you cover expenses?", o:[
+      ["Less than 1 month",4],["1–3 months",3],["3–6 months",2],["6+ months",1]]},
+    {q:"How confident are you your skills stay valuable 5+ years?", o:[
+      ["Not at all",4],["Somewhat worried",3],["Mostly confident",1],["Very confident",0]]},
+    {q:"Hours per week you could invest in upskilling?", o:[
+      ["1–2",1],["3–5",2],["6–10",2],["10+",2]]},
+    {q:"Current annual income range?", o:[
+      ["Under $40k",3],["$40k–$75k",3],["$75k–$120k",2],["$120k–$200k",1],["$200k+",1]]},
+    {q:"Your main goal with AI and your career?", o:[
+      ["Not get replaced",4],["A better / higher-paying job",3],
+      ["Become 'the AI person'",2],["Start side income / business",3]]},
+    {q:"How do you prefer to learn?", o:[
+      ["Step-by-step daily challenges",2],["Binge video",2],
+      ["Live coaching / Q&A",2],["Reading / self-study",2]]},
+    {q:"If a 30-day guided plan showed exactly what to do, how likely are you to follow it?", o:[
+      ["Wouldn't",0],["Might try",2],["Very likely",3],["100% committed",3]]},
+    {q:"Willing to invest a small amount for a clear plan?", o:[
+      ["Free info only",1],["A few dollars",3],["$20–$50",3],["Already spent on AI courses",3]]}
+  ];
+
+  var MAXW = 44; // sum of max risk points across questions (used to normalize)
+  var answers = [], idx = 0, roleChoice = null;
+  var qs = function(s){return document.querySelector(s);};
+  var qScreen=qs("#apc-quizScreen"), aScreen=qs("#apc-analyzeScreen"), rScreen=qs("#apc-resultScreen");
+
+  function render(){
+    var item=QUESTIONS[idx];
+    qs("#apc-qn").textContent="Question "+(idx+1)+" of "+QUESTIONS.length;
+    qs("#apc-qtext").textContent=item.q;
+    qs("#apc-prog").style.width=((idx)/QUESTIONS.length*100)+"%";
+    var box=qs("#apc-opts"); box.innerHTML="";
+    item.o.forEach(function(opt,oi){
+      var b=document.createElement("button");
+      b.className="apc-opt"; b.textContent=opt[0];
+      b.onclick=function(){ answers[idx]=opt[1]; if(idx===0){ roleChoice=oi; } next(); };
+      box.appendChild(b);
+    });
+    qs("#apc-back").disabled = (idx===0);
+  }
+  function next(){ if(idx<QUESTIONS.length-1){ idx++; render(); } else { startAnalyzing(); } }
+  qs("#apc-back").onclick=function(){ if(idx>0){ idx--; render(); } };
+
+  // ---- Analyzing interstitial ----
+  var STATUS=[
+    "Analyzing your answers…",
+    "Scoring your AI replacement risk…",
+    "Matching your skills to AI-proof paths…",
+    "Building your personalized 30-day plan…"
+  ];
+  function startAnalyzing(){
+    qScreen.classList.add("apc-hidden");
+    aScreen.classList.remove("apc-hidden");
+    qs("#apc-analyzeRun").classList.remove("apc-hidden");
+    qs("#apc-ready").classList.add("apc-hidden");
+    if(aScreen.scrollIntoView) aScreen.scrollIntoView({behavior:"smooth",block:"start"});
+    var st=qs("#apc-astatus"), pr=qs("#apc-aprog"), i=0, dur=950;
+    st.textContent=STATUS[0]; pr.style.width="10%";
+    var t=setInterval(function(){
+      i++;
+      if(i<STATUS.length){
+        st.style.opacity=0;
+        setTimeout(function(){ st.textContent=STATUS[i]; st.style.opacity=1; },180);
+        pr.style.width=Math.round((i+1)/STATUS.length*100-6)+"%";
+      } else {
+        clearInterval(t); pr.style.width="100%";
+        setTimeout(function(){
+          qs("#apc-analyzeRun").classList.add("apc-hidden");
+          qs("#apc-ready").classList.remove("apc-hidden");
+        },350);
+      }
+    },dur);
+  }
+  qs("#apc-reveal").onclick=renderResults;
+
+  function renderResults(){
+    qs("#apc-prog").style.width="100%";
+    var raw=answers.reduce(function(a,b){return a+(b||0);},0);
+    // Normalize, then floor so most land High/Urgent (per brief).
+    var pct=Math.round(raw/MAXW*100);
+    pct=Math.min(98, Math.max(55, pct+22)); // weighted up, capped 55–98
+    var band, cls;
+    if(pct>=78){ band="URGENT"; cls="red"; }
+    else { band="HIGH"; cls="amber"; }
+
+    qs("#apc-bandText").textContent=band;
+    qs("#apc-bandText").className="apc-band "+cls;
+    qs("#apc-pctText").textContent="Risk score: "+pct+" / 100";
+    setTimeout(function(){ qs("#apc-gaugeFill").style.width=pct+"%"; },60);
+
+    // dynamic insight bullets
+    var ins=[];
+    if((answers[1]||0)>=3) ins.push("<b>Task automation:</b> A large share of your week is repeatable — the first thing companies hand to AI.");
+    else ins.push("<b>Task automation:</b> Some of your week is repeatable — enough for AI to chip away at headcount.");
+    if((answers[2]||0)>=3) ins.push("<b>AI adoption gap:</b> You're barely using AI yet — the people who do are quietly making your role look expensive.");
+    else ins.push("<b>AI adoption gap:</b> You've started using AI — now's the window to become the operator, not the overhead.");
+    if((answers[4]||0)>=3) ins.push("<b>Career buffer:</b> Your financial runway is thin — a layoff would hit fast, so a plan matters now.");
+    else ins.push("<b>Career buffer:</b> You have some runway — use it to get ahead before the cuts, not after.");
+    var ul=qs("#apc-insights"); ul.innerHTML="";
+    ins.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ul.appendChild(li); });
+
+    // ---- 2030 Income Path (seeds the backend) ----
+    // role-specific "your skills transfer" line, keyed to Q1 answer index
+    var roleTransfer=[
+      "You already run processes and juggle moving parts — that's exactly how you orchestrate AI across a whole acquisition system.",
+      "You already understand customers and how to talk to them — the #1 raw skill behind bringing businesses paying customers.",
+      "You already think in messaging, offers and persuasion — the core of customer acquisition, now supercharged with AI.",
+      "You already live in numbers and data — the edge that separates a growth specialist who scales from one who guesses.",
+      "You already coordinate people and projects — now you'd coordinate AI to run ads, funnels and sales end to end.",
+      "You already get how systems work — pair that with acquisition and you command the AI instead of competing with it.",
+      "Your white-collar fundamentals transfer straight into directing AI across ads, funnels and sales."
+    ];
+    var whyLine = (roleChoice!=null && roleTransfer[roleChoice]) ? roleTransfer[roleChoice] : roleTransfer[6];
+    var why=[
+      whyLine,
+      "It's an <b style=\"color:#fff\">outcome</b>, not a task — AI replaces the button-pusher, not the person who brings a business customers. You <b style=\"color:#fff\">command</b> the AI.",
+      "Every business on earth needs more customers — demand doesn't dry up, and it pays <b style=\"color:#fff\">remote</b>, worldwide."
+    ];
+    var wul=qs("#apc-pathWhy"); wul.innerHTML="";
+    why.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; wul.appendChild(li); });
+
+    var cta=qs("#apc-cta");
+    if(cta){ cta.href=CHECKOUT_URL; cta.addEventListener("click",function(e){ e.preventDefault(); apcTrackLoad(CHECKOUT_URL); }); }
+    qScreen.classList.add("apc-hidden");
+    aScreen.classList.add("apc-hidden");
+    rScreen.classList.remove("apc-hidden");
+    if(rScreen.scrollIntoView) rScreen.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  // ---- Track-reveal loading screen → sales page ----
+  function apcTrackLoad(url){
+    var el=document.getElementById("apc-load");
+    if(!el){
+      el=document.createElement("div"); el.id="apc-load";
+      el.innerHTML='<div class="box">'
+        +'<div class="check">🎯</div>'
+        +'<div class="k">Your 2030 Track</div>'
+        +'<div class="role">🚀 Customer Acquisition Specialist</div>'
+        +'<div class="st" style="margin-top:28px">Loading your personalized track based on your results…</div>'
+        +'<div class="bar"><i id="apcL-bar"></i></div>'
+        +'</div>';
+      document.body.appendChild(el);
+    }
+    el.classList.add("show"); window.scrollTo(0,0);
+    var bar=document.getElementById("apcL-bar");
+    setTimeout(function(){ if(bar) bar.style.width="100%"; }, 60);
+    setTimeout(function(){
+      try{ parent.postMessage({apcqNext:1}, "*"); }catch(e){}
+      /* fallback: if standalone (not iframed), still navigate */
+      if(window.top===window.self){ window.location.href=url; }
+    }, 2100);
+  }
+
+  /* iframe auto-resize: tell the parent CF page our height continuously */
+  function apcqPostH(){ try{ parent.postMessage({apcqH:(document.documentElement.scrollHeight||document.body.scrollHeight)}, "*"); }catch(e){} }
+  setInterval(apcqPostH, 300); window.addEventListener("resize", apcqPostH); apcqPostH();
+
+  render();
+})();
+</script>
+
+</body></html>
