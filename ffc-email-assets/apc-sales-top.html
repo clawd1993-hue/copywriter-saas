@@ -625,7 +625,7 @@ html,body{margin:0;padding:0;background:#EEF2F7}
 </div>
 <script>
 (function(){
-  function postH(){ try{ parent.postMessage({apcsH:(document.documentElement.scrollHeight||document.body.scrollHeight)},"*"); }catch(e){} }
+  function postH(){ try{ parent.postMessage({apcsH:Math.ceil(document.body.getBoundingClientRect().height)},"*"); }catch(e){} }
   setInterval(postH,300); window.addEventListener("resize",postH); window.addEventListener("load",postH); postH();
   document.addEventListener("click",function(e){ var a=e.target.closest("a.cta"); if(!a) return; e.preventDefault();
     try{ parent.postMessage({apcsCheckout:1},"*"); }catch(err){} });
