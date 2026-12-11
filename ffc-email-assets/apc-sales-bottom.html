@@ -62,7 +62,7 @@
 </div>
 <script>
 (function(){
-  function h(){ try{ parent.postMessage({apcsBottomH:(document.documentElement.scrollHeight||document.body.scrollHeight)},"*"); }catch(e){} }
+  function h(){ try{ parent.postMessage({apcsBottomH:Math.ceil(document.body.getBoundingClientRect().height)},"*"); }catch(e){} }
   setInterval(h,350); window.addEventListener("load",h); window.addEventListener("resize",h); h();
   document.querySelectorAll('details.faq-item').forEach(function(d){ d.addEventListener('toggle',h); });
   /* final CTA scrolls the parent page up to the native order form */
