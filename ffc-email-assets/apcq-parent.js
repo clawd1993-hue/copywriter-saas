@@ -20,6 +20,9 @@
   window.addEventListener('message', function(e){
     var d=e&&e.data; if(!d) return; var f=fr(); if(!f) return;
     if(d.apcqH){ f.style.height=d.apcqH+'px'; }
+    if(d.apcqScrollTop){                                  /* a new in-iframe screen rendered (analyzing / results) — snap the parent so the iframe top is at the viewport top, else short screens get cut off above the fold */
+      window.scrollTo(0, f.getBoundingClientRect().top + window.pageYOffset);
+    }
     if(d.apcqCollapse){                                   /* loader just started */
       f.style.height=window.innerHeight+'px';
       window.scrollTo(0, f.getBoundingClientRect().top + window.pageYOffset);
