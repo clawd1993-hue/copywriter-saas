@@ -23,6 +23,10 @@
     if(d.apcqScrollTop){                                  /* a new in-iframe screen rendered (analyzing / results) — snap the parent so the iframe top is at the viewport top, else short screens get cut off above the fold */
       window.scrollTo(0, f.getBoundingClientRect().top + window.pageYOffset);
     }
+    if(d.apcqFill){                                       /* analyzing loader: fill the iframe to viewport height + scroll to its top so the quiz can center the loader card vertically (quiz locks its own auto-resize while filled) */
+      f.style.height=window.innerHeight+'px';
+      window.scrollTo(0, f.getBoundingClientRect().top + window.pageYOffset);
+    }
     if(d.apcqCollapse){                                   /* loader just started */
       f.style.height=window.innerHeight+'px';
       window.scrollTo(0, f.getBoundingClientRect().top + window.pageYOffset);
