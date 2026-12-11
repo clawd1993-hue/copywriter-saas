@@ -42,6 +42,7 @@
   .btns a:active{transform:translateY(1px);}
   .btns a .big{display:block;font-weight:800;font-size:1.12rem;}
   .btns a .sm{display:block;font-size:.84rem;opacity:.92;margin-top:2px;}
+  #btnDone{background:linear-gradient(180deg,#aab1bb,#7a828e);box-shadow:0 10px 24px -12px rgba(122,130,142,.55);}
   .btns a.done{background:linear-gradient(180deg,#16a34a,#12813c);box-shadow:0 10px 24px -10px rgba(18,129,60,.7);}
   .nextnote{text-align:center;color:var(--gold);font-weight:800;font-size:1.35rem;line-height:1.2;margin:40px 0 22px;}
   /* curriculum */
@@ -133,6 +134,8 @@ function setDone(slug){const c=completed();if(!c.includes(slug)){c.push(slug);lo
 
 function render(){
   const n=qp(), L=LESSONS[n-1], done=completed();
+  // Black "Welcome to Day X" banner only on the first lesson page
+  document.querySelector('.hdr').style.display = (n===1?'':'none');
   document.getElementById('hdrTitle').textContent='Welcome to '+L.day+' of The Challenge';
   const dayLabel=document.getElementById('dayLabel'), intro=document.getElementById('intro');
   document.getElementById('lHead').textContent=L.head;
