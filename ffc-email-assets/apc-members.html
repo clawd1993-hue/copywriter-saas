@@ -75,8 +75,8 @@
   <div class="vsl"><div class="box" id="vslBox"></div></div>
 
   <div class="btns">
+    <a id="btnHelp" href="#"><span class="big">Get My Help Setting Up →</span><span class="sm">Apply Now!</span></a>
     <a id="btnDone" href="#"><span class="big">Mark Lesson Complete →</span><span class="sm">Take Me To The Next</span></a>
-    <a id="btnHelp" href="https://telegram.me/Paul_marvin_abbot" target="_blank"><span class="big">Get My Help Setting Up →</span><span class="sm">1-on-1 Chat Support</span></a>
   </div>
 
   <div class="nextnote">Ready For The Next Training? Head To The Next Lesson Below!</div>
@@ -129,12 +129,17 @@ function setDone(slug){const c=completed();if(!c.includes(slug)){c.push(slug);lo
 function render(){
   const n=qp(), L=LESSONS[n-1], done=completed();
   document.getElementById('hdrTitle').textContent='Welcome to '+L.day+' of The Challenge';
-  document.getElementById('dayLabel').textContent=L.day+' — '+L.sec;
+  const dayLabel=document.getElementById('dayLabel'), intro=document.getElementById('intro');
   document.getElementById('lHead').textContent=L.head;
-  // intro
-  const intro=document.getElementById('intro');
-  intro.innerHTML='<span class="dont">(<u>DON’T SKIP!</u>) In this lesson you’ll learn:</span><ul>'+
-    L.intro.map(i=>'<li>'+i+'</li>').join('')+'</ul>';
+  // Full intro treatment (day label + "DON'T SKIP" steps) ONLY on lesson 1; others = plain headline + video
+  if(n===1){
+    dayLabel.style.display=''; intro.style.display='';
+    dayLabel.textContent=L.day+' — '+L.sec;
+    intro.innerHTML='<span class="dont">(<u>DON’T SKIP!</u>) In this lesson you’ll learn:</span><ul>'+
+      L.intro.map(i=>'<li>'+i+'</li>').join('')+'</ul>';
+  } else {
+    dayLabel.style.display='none'; intro.style.display='none';
+  }
   // video
   const box=document.getElementById('vslBox');
   if(L.video){ box.innerHTML=L.video; }
