@@ -98,7 +98,15 @@
    video: '<iframe ...>' or a Vidalytics embed id string -> swap in later   */
 const SECTIONS = [
   { day:"Day 1", name:"Getting Started", lessons:[
-    { slug:"welcome",   title:"Welcome — Start Here",            head:"Welcome To The Challenge", intro:["How the next 30 days work","What you'll have built by the end","How to get 1-on-1 help any time"], video:null },
+    { slug:"welcome",   title:"Welcome — Start Here",
+      dayLabelText:"Day 1 - Intro To Faceless Funnels",
+      head:"How To Go From Zero To $10,000/mo Selling Digital Products",
+      introLead:"(<u>DON’T SKIP!</u>) In today’s video you will learn the in’s &amp; out’s of:",
+      intro:[
+        "<b>Step 1:</b> How to launch your digital product business…",
+        "<b>Step 2:</b> What digital products to sell and where to find them…",
+        "<b>Step 3:</b> How to get millions of views on your Instagram posts with zero followers so you can start getting 20-30 sales per day…"
+      ], video:null },
     { slug:"mindset",   title:"The Mindset Shift",               head:"The Mindset That Changes Everything", intro:["Why most people never start","The one belief that makes this work"], video:null },
     { slug:"steal-model", title:"Steal My 7-Figure Business Model", head:"Steal My 7-Figure Business Model", intro:["The exact model, start to finish","Why it works in an AI world"], video:null },
   ]},
@@ -142,8 +150,9 @@ function render(){
   // Full intro treatment (day label + "DON'T SKIP" steps) ONLY on lesson 1; others = plain headline + video
   if(n===1){
     dayLabel.style.display=''; intro.style.display='';
-    dayLabel.textContent=L.day+' — '+L.sec;
-    intro.innerHTML='<span class="dont">(<u>DON’T SKIP!</u>) In this lesson you’ll learn:</span><ul>'+
+    dayLabel.textContent=L.dayLabelText || (L.day+' — '+L.sec);
+    const lead=L.introLead || 'In this lesson you’ll learn:';
+    intro.innerHTML='<span class="dont">'+lead+'</span><ul>'+
       L.intro.map(i=>'<li>'+i+'</li>').join('')+'</ul>';
   } else {
     dayLabel.style.display='none'; intro.style.display='none';
