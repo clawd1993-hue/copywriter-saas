@@ -274,7 +274,8 @@
     aScreen.classList.remove("apc-hidden");
     qs("#apc-analyzeRun").classList.remove("apc-hidden");
     qs("#apc-ready").classList.add("apc-hidden");
-    if(aScreen.scrollIntoView) aScreen.scrollIntoView({behavior:"smooth",block:"start"});
+    apcqScrollParentTop();                                 /* snap the CF parent to the iframe top — this short screen was getting cut off above the fold after the user scrolled down to answer */
+    if(aScreen.scrollIntoView) aScreen.scrollIntoView({block:"start"}); /* standalone (non-iframed) fallback */
     var st=qs("#apc-astatus"), pr=qs("#apc-aprog"), i=0, dur=950;
     st.textContent=STATUS[0]; pr.style.width="10%";
     var t=setInterval(function(){
@@ -345,7 +346,8 @@
     qScreen.classList.add("apc-hidden");
     aScreen.classList.add("apc-hidden");
     rScreen.classList.remove("apc-hidden");
-    if(rScreen.scrollIntoView) rScreen.scrollIntoView({behavior:"smooth",block:"start"});
+    apcqScrollParentTop();                                 /* same fix for the results screen transition */
+    if(rScreen.scrollIntoView) rScreen.scrollIntoView({block:"start"}); /* standalone fallback */
   }
 
   // ---- Track-reveal loading screen → sales page ----
@@ -377,6 +379,8 @@
   /* iframe auto-resize: tell the parent CF page our height continuously */
   var apcqLoadingMode=false;
   function apcqPostH(){ if(apcqLoadingMode) return; try{ parent.postMessage({apcqH:(document.documentElement.scrollHeight||document.body.scrollHeight)}, "*"); }catch(e){} }
+  /* ask the CF parent to scroll so our iframe top sits at the viewport top (cross-frame scrollIntoView is a no-op, so the parent must do it) */
+  function apcqScrollParentTop(){ try{ if(window.top!==window.self) parent.postMessage({apcqScrollTop:1}, "*"); }catch(e){} }
   setInterval(apcqPostH, 300); window.addEventListener("resize", apcqPostH); apcqPostH();
 
   render();
