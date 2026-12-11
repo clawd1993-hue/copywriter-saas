@@ -20,6 +20,8 @@
     #apc-quiz *,#apc-quiz *::before,#apc-quiz *::after{box-sizing:border-box;}
     #apc-quiz .apc-card{background:var(--apc-card);border:1px solid var(--apc-line);
       border-radius:var(--apc-radius);padding:26px 24px;box-shadow:0 6px 24px rgba(15,23,42,.08);}
+    /* loader-centering: while the analyzing screen shows, the iframe is filled to viewport height and we center the card vertically (card keeps full width via default stretch) */
+    #apc-quiz.apcq-center{min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
     #apc-quiz .apc-head{text-align:center;margin-bottom:20px;}
     #apc-quiz .apc-h1{font-size:1.5rem;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;}
     #apc-quiz .apc-sub{color:var(--apc-mut);font-size:.98rem;margin:0;}
@@ -274,8 +276,9 @@
     aScreen.classList.remove("apc-hidden");
     qs("#apc-analyzeRun").classList.remove("apc-hidden");
     qs("#apc-ready").classList.add("apc-hidden");
-    apcqScrollParentTop();                                 /* snap the CF parent to the iframe top — this short screen was getting cut off above the fold after the user scrolled down to answer */
-    if(aScreen.scrollIntoView) aScreen.scrollIntoView({block:"start"}); /* standalone (non-iframed) fallback */
+    document.getElementById("apc-quiz").classList.add("apcq-center"); /* center the loader card vertically in the viewport */
+    apcqLoadingMode=true;                                  /* lock auto-resize so the filled iframe stays full-height */
+    try{ parent.postMessage({apcqFill:1}, "*"); }catch(e){} /* parent fills iframe to viewport height + scrolls its top to the top of screen */
     var st=qs("#apc-astatus"), pr=qs("#apc-aprog"), i=0, dur=950;
     st.textContent=STATUS[0]; pr.style.width="10%";
     var t=setInterval(function(){
@@ -346,7 +349,10 @@
     qScreen.classList.add("apc-hidden");
     aScreen.classList.add("apc-hidden");
     rScreen.classList.remove("apc-hidden");
-    apcqScrollParentTop();                                 /* same fix for the results screen transition */
+    document.getElementById("apc-quiz").classList.remove("apcq-center"); /* release centering — results is a long top-aligned screen */
+    apcqLoadingMode=false;                                 /* resume content-driven auto-resize */
+    apcqPostH();                                           /* push the real (tall) results height now */
+    apcqScrollParentTop();                                 /* snap parent to the iframe top */
     if(rScreen.scrollIntoView) rScreen.scrollIntoView({block:"start"}); /* standalone fallback */
   }
 
