@@ -42,6 +42,16 @@
   .doclink a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:1rem;
     color:var(--blue);background:#eff4ff;border:1px solid #c7d7fb;border-radius:10px;padding:12px 20px;transition:background .1s;}
   .doclink a:hover{background:#e3ecff;}
+  /* lesson body copy (resources, lists, etc) */
+  .lbody{max-width:680px;margin:0 auto 26px;text-align:left;background:#fff;border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.07);padding:26px 30px;}
+  .lbody:empty{display:none;}
+  .lbody h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:20px 0 8px;}
+  .lbody h3:first-child{margin-top:0;}
+  .lbody .n{padding:5px 0;font-size:1rem;line-height:1.5;}
+  .lbody .n b{color:var(--navy);}
+  .lbody .note{font-style:italic;color:var(--mut);margin:16px 0 4px;}
+  @media(max-width:560px){.lbody{padding:20px 18px;}}
   /* buttons */
   .btns{display:flex;gap:16px;max-width:680px;margin:0 auto 10px;}
   .btns a{flex:1;text-decoration:none;text-align:center;color:#fff;background:var(--goldgrad);
@@ -90,6 +100,8 @@
 
   <div id="docLink" class="doclink"></div>
 
+  <div id="lessonBody" class="lbody"></div>
+
   <div class="btns">
     <a id="btnHelp" href="#"><span class="big">Get My Help Setting Up →</span><span class="sm">Apply Now!</span></a>
     <a id="btnDone" href="#"><span class="big">Mark Lesson Complete →</span><span class="sm">Take Me To The Next</span></a>
@@ -126,6 +138,53 @@ const SECTIONS = [
     { slug:"27-industries", title:"27 Industries Hiring Right Now", head:"27 Industries Hiring Right Now (Cheat Sheet)", intro:["Where the demand is today","How to pick your lane"], video:null },
     { slug:"ai-tools",  title:"The Only AI Tools You Need",       head:"The Only AI Tools You Need", intro:["Claude for web design","Muse for ads","Claude for Zapier & automations"], video:null },
     { slug:"winning-products", title:"How To Find Winning Products", head:"How To Find Winning Products", intro:["What makes a product sell","Where to find proven winners"], video:null },
+    { slug:"winning-niches", title:"27 Winning Niches", head:"27 Winning Niches", intro:["High-demand digital product niches","27 proven markets with buyers ready"], video:`<iframe src="https://fast.wistia.net/embed/iframe/pj9ryjahsa?playerColor=2563eb&seo=true&videoFoam=true" title="27 Winning Niches" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>`,
+      body:`<h3>High-Demand Digital Product Niches</h3>
+<h3>🚀 Make Money &amp; Business Growth</h3>
+<div class="n">1. <b>Online Business &amp; Side Hustles</b> – Courses on freelancing, e-commerce, and digital marketing.</div>
+<div class="n">2. <b>Investing &amp; Trading</b> – Crypto, stocks, forex, and passive income guides.</div>
+<div class="n">3. <b>AI &amp; Automation</b> – Tools and courses on leveraging AI for business and marketing.</div>
+<div class="n">4. <b>Real Estate Investing</b> – Airbnb arbitrage, flipping, and rental property strategies.</div>
+<div class="n">5. <b>High-Income Skills</b> – Copywriting, sales, consulting, and lead generation training.</div>
+<h3>🏆 Self-Improvement &amp; Personal Growth</h3>
+<div class="n">6. <b>Productivity &amp; Time Management</b> – Notion templates, planners, and workflow automation.</div>
+<div class="n">7. <b>Mindset &amp; Success Coaching</b> – Manifestation, law of attraction, and personal transformation.</div>
+<div class="n">8. <b>Confidence &amp; Communication</b> – Public speaking, charisma, and social skills.</div>
+<div class="n">9. <b>Memory &amp; Learning Hacks</b> – Speed reading, learning techniques, and brain training.</div>
+<div class="n">10. <b>Spirituality &amp; Energy Work</b> – Meditation, chakras, and manifestation methods.</div>
+<h3>💪 Health, Fitness &amp; Well-Being</h3>
+<div class="n">11. <b>Weight Loss &amp; Diet Plans</b> – Meal prep guides, fitness challenges, and health coaching.</div>
+<div class="n">12. <b>Biohacking &amp; Longevity</b> – Supplements, sleep optimization, and peak performance.</div>
+<div class="n">13. <b>Mental Health &amp; Anxiety Management</b> – CBT, mindfulness, and stress relief.</div>
+<div class="n">14. <b>Alternative Health &amp; Holistic Healing</b> – Natural remedies, Ayurveda, and breathwork.</div>
+<div class="n">15. <b>Home Workouts &amp; Body Transformation</b> – Fat loss, muscle building, and yoga programs.</div>
+<h3>💡 Tech, Creativity &amp; Passion-Based Niches</h3>
+<div class="n">16. <b>Graphic Design &amp; Branding</b> – Canva templates, logo kits, and social media graphics.</div>
+<div class="n">17. <b>Content Creation &amp; Video Editing</b> – YouTube growth, short-form video strategies, and AI editing tools.</div>
+<div class="n">18. <b>Music Production &amp; Beat Making</b> – DAW presets, sample packs, and production guides.</div>
+<div class="n">19. <b>Photography &amp; Videography</b> – Lightroom presets, stock photography, and filmmaking courses.</div>
+<div class="n">20. <b>Writing &amp; Self-Publishing</b> – Kindle book publishing, ghostwriting, and blogging strategies.</div>
+<h3>🔥 Lifestyle &amp; Hobbies That Make Money</h3>
+<div class="n">21. <b>Travel Hacks &amp; Digital Nomad Guides</b> – Cheap flights, remote work, and visa-free living.</div>
+<div class="n">22. <b>Luxury Lifestyle &amp; High-Ticket Selling</b> – Networking, luxury travel, and high-end brand building.</div>
+<h3>👨‍👩‍👧 Family, Relationships &amp; Everyday Life</h3>
+<div class="n">23. <b>Parenting &amp; Family Organization</b> – Printables, routines, and kids' activity packs.</div>
+<div class="n">24. <b>Relationships &amp; Dating</b> – Coaching, texting guides, and marriage improvement.</div>
+<div class="n">25. <b>Pets &amp; Animal Training</b> – Dog training, pet care guides, and breed-specific toolkits.</div>
+<div class="n">26. <b>Cooking, Meal Plans &amp; Nutrition</b> – Recipe packs, meal prep, and specialty-diet guides.</div>
+<div class="n">27. <b>Career &amp; Job Search</b> – Resume kits, interview prep, and LinkedIn optimization.</div>
+<p class="note">These niches have high demand, proven buyers, and strong evergreen potential — making them perfect for digital product businesses! 🚀</p>
+<h3>The Exact 10 Product Titles That I've Sold Successfully</h3>
+<div class="n">✅ Social Media Strategy Guide</div>
+<div class="n">✅ Classroom Management Toolkit</div>
+<div class="n">✅ Self-Care Journal &amp; Planner</div>
+<div class="n">✅ Backpacker's Budget Planner</div>
+<div class="n">✅ Printable Chore Charts for Kids</div>
+<div class="n">✅ Wedding Budget Tracker</div>
+<div class="n">✅ 14-Day Home Workout Program</div>
+<div class="n">✅ Disney Trip Planning Toolkit</div>
+<div class="n">✅ Spanish Language Bootcamp</div>
+<div class="n">✅ Ultimate Puppy Training Guide</div>` },
     { slug:"dfy-pack",  title:"Your Done-For-You Digital Product Pack", head:"Your Done-For-You Digital Product Pack", intro:["Access your ready-to-promote products","How to use them"], video:null },
     { slug:"steal-model", title:"Steal My 7-Figure Business Model", head:"Steal My 7-Figure Business Model", intro:["The exact model, start to finish","Why it works in an AI world"], video:null },
   ]},
@@ -177,6 +236,8 @@ function render(){
   // optional resource/doc link below the video
   const docEl=document.getElementById('docLink');
   docEl.innerHTML = L.docUrl ? '<a href="'+L.docUrl+'" target="_blank" rel="noopener">📄 '+(L.docLabel||'Open The Resource')+'</a>' : '';
+  // optional rich body copy below the video
+  document.getElementById('lessonBody').innerHTML = L.body || '';
   // done button
   const bd=document.getElementById('btnDone');
   const isDone=done.includes(L.slug);
