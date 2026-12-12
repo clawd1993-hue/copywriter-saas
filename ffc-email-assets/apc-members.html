@@ -188,7 +188,7 @@ const SECTIONS = [
 <div class="n">✅ Spanish Language Bootcamp</div>
 <div class="n">✅ Ultimate Puppy Training Guide</div>` },
     { slug:"digital-ninja", title:"Digital Ninja Training (Competitor Spy Tool)", head:"Digital Ninja Training — Competitor Spy Tool", intro:["Spy on what's already selling","Model proven winners"], video:`<iframe src="https://fast.wistia.net/embed/iframe/hue8bmyp6x?playerColor=2563eb&seo=true&videoFoam=true" title="Digital Ninja Training" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
-    { slug:"dfy-pack",  title:"Access 50+ DFY Products", head:"Access 50+ DFY Products", intro:["Your library of done-for-you products","Pick one, launch, promote"], video:null, docUrl:"https://drive.google.com/file/d/1Jum-m19RaQELYCd8uPcgfOGR8TpRr5R3/view?usp=sharing", docLabel:"Access The 50+ DFY Products" },
+    { slug:"dfy-pack",  title:"Access 50+ DFY Products", head:"Access 50+ DFY Products", intro:["Your library of done-for-you products","Pick one, launch, promote"], video:`<div id="vidalytics_embed_aRcwC0l2kdpFKked" style="width:100%;position:relative;padding-top:56.25%"></div><script type="text/javascript">(function (v,i,d,a,l,y,t,c,s){y='_'+d.toLowerCase();c=d+'L';if(!v[d]){v[d]={};}if(!v[c]){v[c]={};}if(!v[y]){v[y]={};}var vl='Loader',vli=v[y][vl],vsl=v[c][vl+'Script'],vlf=v[c][vl+'Loaded'],ve='Embed';if(!vsl){vsl=function(u,cb){if(t){cb();return;}s=i.createElement("script");s.type="text/javascript";s.async=1;s.src=u;if(s.readyState){s.onreadystatechange=function(){if(s.readyState==="loaded"||s.readyState=="complete"){s.onreadystatechange=null;vlf=1;cb();}};}else{s.onload=function(){vlf=1;cb();};}i.getElementsByTagName("head")[0].appendChild(s);};}vsl(l+'loader.min.js',function(){if(!vli){var vlc=v[c][vl];vli=new vlc();}vli.loadScript(l+'player.min.js',function(){var vec=v[d][ve];t=new vec();t.run(a);});});})(window,document,'Vidalytics','vidalytics_embed_aRcwC0l2kdpFKked','https://fast.vidalytics.com/embeds/wWEapjh9/aRcwC0l2kdpFKked/');</script>`, docUrl:"https://drive.google.com/file/d/1Jum-m19RaQELYCd8uPcgfOGR8TpRr5R3/view?usp=sharing", docLabel:"Access The 50+ DFY Products" },
     { slug:"affiliate-pack", title:"Access 50+ Affiliate Products", head:"Access 50+ Affiliate Products", intro:["Proven products to promote for commission","No product creation needed"], video:null },
     { slug:"steal-model", title:"Steal My 7-Figure Business Model", head:"Steal My 7-Figure Business Model", intro:["The exact model, start to finish","Why it works in an AI world"], video:`<iframe src="https://fast.wistia.net/embed/iframe/1e51iaudgd?playerColor=2563eb&seo=true&videoFoam=true" title="Steal My 7-Figure Business Model" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
   ]},
@@ -223,6 +223,18 @@ const SECTIONS = [
 // flatten
 const LESSONS=[]; SECTIONS.forEach(s=>s.lessons.forEach(l=>{l.day=s.day;l.sec=s.name;LESSONS.push(l);}));
 
+// inject video HTML and EXECUTE any <script> (needed for Vidalytics embeds; iframes work as-is)
+function setVideo(box, html){
+  box.innerHTML = html;
+  var vd = box.querySelector('[id^="vidalytics_embed_"]');
+  if(vd){ vd.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;padding:0'; }
+  box.querySelectorAll('script').forEach(function(old){
+    var s=document.createElement('script');
+    if(old.src) s.src=old.src; else s.textContent=old.textContent;
+    if(old.type) s.type=old.type; s.async=true;
+    old.replaceWith(s);
+  });
+}
 function qp(){const m=location.search.match(/[?&]l=(\d+)/);return m?Math.max(1,Math.min(LESSONS.length,+m[1])):1;}
 function completed(){try{return JSON.parse(localStorage.getItem('apc_done')||'[]');}catch(e){return[];}}
 function setDone(slug){const c=completed();if(!c.includes(slug)){c.push(slug);localStorage.setItem('apc_done',JSON.stringify(c));}}
@@ -247,7 +259,7 @@ function render(){
   // video
   const box=document.getElementById('vslBox');
   const vslWrap=document.querySelector('.vsl');
-  if(L.video){ box.innerHTML=L.video; vslWrap.style.display=''; }
+  if(L.video){ setVideo(box, L.video); vslWrap.style.display=''; }
   else if(L.docUrl){ vslWrap.style.display='none'; }   // resource/doc-only lesson — no video box
   else{ vslWrap.style.display=''; box.innerHTML='<div class="ph"><div class="ic">🎬</div><div class="t">Your Video Is Playing</div><div class="s">Lesson video coming soon</div></div>'; }
   // optional resource/doc link below the video
