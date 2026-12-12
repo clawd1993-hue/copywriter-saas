@@ -36,6 +36,12 @@
   .vsl .box .ph .t{font-weight:800;font-size:1.15rem;}
   .vsl .box .ph .s{font-size:.9rem;opacity:.9;margin-top:4px;}
   .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  /* doc / resource link */
+  .doclink{max-width:680px;margin:0 auto 18px;text-align:center;}
+  .doclink:empty{display:none;}
+  .doclink a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:1rem;
+    color:var(--blue);background:#eff4ff;border:1px solid #c7d7fb;border-radius:10px;padding:12px 20px;transition:background .1s;}
+  .doclink a:hover{background:#e3ecff;}
   /* buttons */
   .btns{display:flex;gap:16px;max-width:680px;margin:0 auto 10px;}
   .btns a{flex:1;text-decoration:none;text-align:center;color:#fff;background:var(--goldgrad);
@@ -81,6 +87,8 @@
 
   <div class="vsl"><div class="box" id="vslBox"></div></div>
 
+  <div id="docLink" class="doclink"></div>
+
   <div class="btns">
     <a id="btnHelp" href="#"><span class="big">Get My Help Setting Up →</span><span class="sm">Apply Now!</span></a>
     <a id="btnDone" href="#"><span class="big">Mark Lesson Complete →</span><span class="sm">Take Me To The Next</span></a>
@@ -111,6 +119,7 @@ const SECTIONS = [
     { slug:"mindset",   title:"The Mindset Shift",               head:"The Winning Mindset", intro:["Why most people never start","The one belief that makes this work"], video:`<iframe src="https://fast.wistia.net/embed/iframe/vf8dhfzrb2?playerColor=2563eb&seo=true&videoFoam=true" title="The Winning Mindset" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"funnels-101", title:"Digital Funnels 101", head:"Digital Funnels 101", intro:["What a digital funnel actually is","Why it's the engine behind every sale"], video:`<iframe src="https://fast.wistia.net/embed/iframe/wt9qfsb5fg?playerColor=2563eb&seo=true&videoFoam=true" title="Digital Funnels 101" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"product-types", title:"3 Core Types Of Digital Products", head:"3 Core Types Of Digital Products", intro:["The 3 product types that sell","Which one is right for you"], video:`<iframe src="https://fast.wistia.net/embed/iframe/ptmnrb4d6d?playerColor=2563eb&seo=true&videoFoam=true" title="3 Core Types Of Digital Products" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
+    { slug:"product-offer", title:"Product Vs. Offer", head:"Product Vs. Offer", intro:["The difference that doubles conversions","How to turn a product into an irresistible offer"], video:`<iframe src="https://fast.wistia.net/embed/iframe/fgaq0qs6n8?playerColor=2563eb&seo=true&videoFoam=true" title="Product Vs. Offer" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>`, docUrl:"https://docs.google.com/document/d/1BOqDRy65WpsnWMaMy57Vg5ZiCodWJRdPITMO6xC8Q3E/edit?usp=sharing", docLabel:"Open The Product vs. Offer Doc" },
   ]},
   { day:"Day 2", name:"Your Product & AI Tools", lessons:[
     { slug:"27-industries", title:"27 Industries Hiring Right Now", head:"27 Industries Hiring Right Now (Cheat Sheet)", intro:["Where the demand is today","How to pick your lane"], video:null },
@@ -164,6 +173,9 @@ function render(){
   const box=document.getElementById('vslBox');
   if(L.video){ box.innerHTML=L.video; }
   else{ box.innerHTML='<div class="ph"><div class="ic">🎬</div><div class="t">Your Video Is Playing</div><div class="s">Lesson video coming soon</div></div>'; }
+  // optional resource/doc link below the video
+  const docEl=document.getElementById('docLink');
+  docEl.innerHTML = L.docUrl ? '<a href="'+L.docUrl+'" target="_blank" rel="noopener">📄 '+(L.docLabel||'Open The Resource')+'</a>' : '';
   // done button
   const bd=document.getElementById('btnDone');
   const isDone=done.includes(L.slug);
