@@ -64,7 +64,8 @@
   .sec h2{color:var(--navy);font-weight:900;font-size:1.45rem;margin:0 0 10px;letter-spacing:-.01em;}
   .sec ul{list-style:none;padding:0 0 14px;margin:0;border-bottom:1px solid var(--line);}
   .sec li{padding:7px 0 7px 28px;position:relative;font-size:1rem;}
-  .sec li::before{content:"\2699";position:absolute;left:0;top:7px;color:var(--gold);}
+  .sec li::before{content:"\2699";position:absolute;left:0;top:7px;color:#9ca3af;}
+  .sec li.built::before{color:#16a34a;}
   .sec li a{text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
   .sec li.active a{color:var(--gold2);font-weight:700;}
   .sec li .ck{color:#16a34a;font-weight:900;margin-left:6px;}
@@ -191,8 +192,9 @@ function render(){
     html+='<div class="sec"><h2>'+s.day+': '+s.name+'</h2><ul>';
     s.lessons.forEach(l=>{ idx++;
       const ck=done.includes(l.slug)?' <span class="ck">✓</span>':'';
-      const act=(idx===n)?' class="active"':'';
-      html+='<li'+act+'><a href="?l='+idx+'">'+l.title+'</a>'+ck+'</li>';
+      const cls=[]; if(idx===n)cls.push('active'); if(l.video)cls.push('built');
+      const attr=cls.length?' class="'+cls.join(' ')+'"':'';
+      html+='<li'+attr+'><a href="?l='+idx+'">'+l.title+'</a>'+ck+'</li>';
     });
     html+='</ul></div>';
   });
