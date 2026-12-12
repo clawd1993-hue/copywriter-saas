@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply — Done-For-You Setup</title>
+<style>
+  :root{
+    --blue:#2563eb; --green:#16a34a; --grad:linear-gradient(120deg,#2563eb,#16a34a);
+    --navy:#17233f; --ink:#1f2937; --mut:#6b7280; --line:#e5e7eb; --bg:#f6f8fb;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;}
+  .hdr{background:var(--grad);color:#fff;text-align:center;padding:30px 18px;}
+  .hdr .eyebrow{font-style:italic;font-weight:800;font-size:1.15rem;margin:0 0 10px;letter-spacing:.01em;opacity:.95;}
+  .hdr h1{margin:0 auto;max-width:720px;font-size:1.7rem;font-weight:900;line-height:1.2;letter-spacing:-.01em;}
+  .hdr p{margin:14px auto 0;max-width:620px;font-size:1rem;color:#eaf0ff;}
+  .wrap{max-width:560px;margin:-26px auto 60px;padding:0 18px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 20px 50px -24px rgba(37,99,235,.35);padding:30px 30px 34px;}
+  label{display:block;font-weight:700;color:var(--navy);font-size:.98rem;margin:16px 0 7px;}
+  label:first-child{margin-top:0;}
+  input{width:100%;padding:14px 15px;font-size:1rem;border:1.5px solid var(--line);border-radius:11px;
+    background:#fbfcfe;color:var(--ink);transition:border-color .12s,box-shadow .12s;}
+  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14);background:#fff;}
+  .btn{width:100%;margin-top:24px;border:0;cursor:pointer;color:#fff;background:var(--grad);
+    border-radius:12px;padding:17px 14px;font-weight:900;font-size:1.18rem;letter-spacing:.01em;
+    box-shadow:0 14px 28px -12px rgba(22,120,80,.6);transition:transform .1s,opacity .1s;}
+  .btn:active{transform:translateY(1px);}
+  .btn[disabled]{opacity:.65;cursor:default;}
+  .err{display:none;color:#b91c1c;font-size:.86rem;margin-top:6px;}
+  .trust{text-align:center;color:var(--mut);font-size:.84rem;margin:16px auto 0;max-width:460px;}
+  @media(max-width:560px){.hdr h1{font-size:1.35rem;}.card{padding:24px 20px 28px;}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="eyebrow">Application for V.I.P. Done-For-You Setup</div>
+  <h1>Want our team to build your digital product store, fill it with our high-converting products, and set up your profitable ad campaign for you?</h1>
+  <p>Schedule a NO-OBLIGATIONS demo call with our team where we show you exactly how it works and what you would get!</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <form id="applyForm" novalidate>
+      <label for="fullName">Your Full Name:</label>
+      <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Full Name" required>
+
+      <label for="email">Your email address:</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+
+      <label for="phone">Your Phone Number:</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required>
+
+      <div class="err" id="err">Please fill in your name and a valid email to continue.</div>
+
+      <button class="btn" type="submit" id="submitBtn">Book My FREE Demo</button>
+    </form>
+    <p class="trust">🔒 Your info is only used to book your call. No spam, ever.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CALENDLY = 'https://calendly.com/facelessfunnelchallenge-support/ffc-elite-onboarding';
+  var form = document.getElementById('applyForm');
+  var err  = document.getElementById('err');
+  var btn  = document.getElementById('submitBtn');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name  = document.getElementById('fullName').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name || !okEmail){ err.style.display='block'; return; }
+    err.style.display='none';
+    btn.disabled = true; btn.textContent = 'Opening your calendar…';
+    // Pass the lead's details to Calendly so the booking is pre-filled
+    var url = CALENDLY + '?name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);
+    if(phone){ url += '&a1=' + encodeURIComponent(phone); } // Calendly custom question #1 (phone), if configured
+    window.location.href = url;
+  });
+})();
+</script>
+</body>
+</html>
