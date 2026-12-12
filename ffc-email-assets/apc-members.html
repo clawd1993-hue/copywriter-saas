@@ -56,6 +56,12 @@
   .lbody ul{margin:8px 0;padding-left:22px;}
   .lbody li{padding:3px 0;}
   .lbody .prompt{background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.9rem;line-height:1.5;color:#334155;margin:12px 0;white-space:pre-wrap;}
+  .lbody .promptlabel{font-weight:700;color:var(--navy);margin:14px 0 2px;font-size:.95rem;}
+  .lbody .toolrow{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap;}
+  .lbody .tc{flex:1;min-width:150px;background:linear-gradient(135deg,#2563eb,#16a34a);color:#fff;border-radius:14px;padding:16px 14px;text-align:center;box-shadow:0 10px 24px -14px rgba(22,120,80,.6);}
+  .lbody .tc .e{font-size:1.7rem;line-height:1;}
+  .lbody .tc b{display:block;margin-top:6px;font-size:1.02rem;}
+  .lbody .tc span{display:block;font-size:.8rem;opacity:.92;margin-top:2px;}
   @media(max-width:560px){.lbody{padding:20px 18px;}}
   /* buttons */
   .btns{display:flex;gap:16px;max-width:680px;margin:0 auto 10px;}
@@ -140,7 +146,39 @@ const SECTIONS = [
     { slug:"product-offer", title:"Product Vs. Offer", head:"Product Vs. Offer", intro:["The difference that doubles conversions","How to turn a product into an irresistible offer"], video:`<iframe src="https://fast.wistia.net/embed/iframe/fgaq0qs6n8?playerColor=2563eb&seo=true&videoFoam=true" title="Product Vs. Offer" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>`, docUrl:"https://docs.google.com/document/d/1BOqDRy65WpsnWMaMy57Vg5ZiCodWJRdPITMO6xC8Q3E/edit?usp=sharing", docLabel:"Open The Product vs. Offer Doc" },
   ]},
   { day:"Day 2", name:"Your Product & AI Tools", lessons:[
-    { slug:"ai-tools",  title:"The Only AI Tools You Need",       head:"The Only AI Tools You Need", intro:["Claude for web design","Muse for ads","Claude for Zapier & automations"], video:null },
+    { slug:"ai-tools",  title:"The Only AI Tools You Need",       head:"The Only AI Tools You Need", intro:["The 3-tool stack: create, build, sell","Copy-paste prompts for each"], video:null,
+      body:`<p>You don't need 50 tools. You need <b>three</b> — one to <b>create</b>, one to <b>build &amp; automate</b>, and one to <b>sell</b>. Here's exactly what each one is for, and the copy-paste prompts that make them work for you.</p>
+<div class="toolrow">
+  <div class="tc"><div class="e">🎨</div><b>ChatGPT</b><span>Create — images &amp; graphics</span></div>
+  <div class="tc"><div class="e">⚙️</div><b>Claude</b><span>Build &amp; automate</span></div>
+  <div class="tc"><div class="e">📈</div><b>Muse</b><span>Sell — run your ads</span></div>
+</div>
+<h3>🎨 ChatGPT — Your Design &amp; Graphics Engine</h3>
+<p>Use ChatGPT's image generation for everything visual: product mockups, website &amp; funnel graphics, ad creatives and social images — no designer needed.</p>
+<p class="promptlabel">Product mockup prompt:</p>
+<div class="prompt">Create a photorealistic 3D product mockup for a digital product called "Calm Parenting Blueprint" — a floating tablet showing the cover, with a printable workbook beside it. Clean studio lighting, soft shadows, premium e-commerce look, transparent background.</div>
+<p class="promptlabel">Funnel / website graphic prompt:</p>
+<div class="prompt">Design a clean, modern hero graphic for a parenting digital-product landing page. Warm, trustworthy, soft pastel tones with one bright accent colour, lots of negative space for a headline. No text, no logos.</div>
+<p class="promptlabel">Ad creative prompt:</p>
+<div class="prompt">Make a scroll-stopping 1:1 ad image for a parenting product — a relatable mom at home in bright natural light, authentic UGC phone-camera feel, clean space at the top for a bold headline. Photorealistic.</div>
+<h3>⚙️ Claude — Your Website Designer + Automation Builder</h3>
+<p><b>1) Website &amp; funnel design.</b> Claude writes the actual code for your pages — just describe what you want.</p>
+<p class="promptlabel">Web design prompt:</p>
+<div class="prompt">Design and build a high-converting one-page sales funnel in clean, modern HTML/CSS for a digital product called "Calm Parenting Blueprint" ($27). Include: a hero with a bold headline + CTA button, 3 benefit cards, a testimonial section, a pricing block, an FAQ, and a sticky "Buy Now" bar on mobile. Warm, trustworthy palette, mobile-first, fast-loading.</div>
+<p><b>2) Automations (Claude + Zapier MCP).</b> Connect Claude to Zapier's MCP once — then you build automations just by describing them in plain English, and Claude sets them up for you.</p>
+<p class="note">⚙️ Setup: in Zapier, turn on the MCP connection and paste the MCP link into Claude's connectors. Once it's linked, Claude can read and build your Zaps directly from a chat.</p>
+<p class="promptlabel">Automate product delivery prompt:</p>
+<div class="prompt">Using my Zapier MCP: build an automation that triggers when someone buys my product (ClickFunnels / Stripe order paid) → email them instantly with their product download link → add them to my "Buyers" list → post a sale notification in my Slack. Build it and turn it on.</div>
+<p class="promptlabel">Follow-up sequence prompt:</p>
+<div class="prompt">Using my Zapier MCP: when a new buyer comes in, wait 1 day, then send a follow-up email asking how they're getting on and offering my next product. Set it live.</div>
+<h3>📈 Muse — Your Meta Ads Manager</h3>
+<p>Muse launches and manages your Meta (Facebook &amp; Instagram) ad campaigns in plain English — no Ads Manager headaches.</p>
+<p class="promptlabel">Launch-a-campaign prompt:</p>
+<div class="prompt">Launch a Meta ads campaign for "Calm Parenting Blueprint" ($27). Objective: sales / conversions. Audience: parents aged 28-45 interested in parenting &amp; self-improvement in the US, UK, Canada &amp; Australia. Budget: $20/day. Create 3 ad sets testing 3 different hooks, using my uploaded creatives. Set it live.</div>
+<p><b>Daily pulse (side chat).</b> Keep a separate Muse chat open just for reporting, so you get a clean daily read on performance.</p>
+<p class="promptlabel">Daily pulse prompt:</p>
+<div class="prompt">Every morning, give me a pulse report on my active campaigns: spend, sales, ROAS, cost per sale, and my best and worst performing ad. Flag anything I should scale or switch off, and tell me the one thing to do today.</div>
+<p class="note">That's the whole stack: ChatGPT makes it look great, Claude builds &amp; automates it, Muse sells it — and you run the entire machine from a few chat windows. 🚀</p>` },
     { slug:"secret-winning", title:"The Secret To A Winning Product", head:"The Secret To A Winning Product", intro:["What separates winners from duds","The criteria every product must hit"], video:`<iframe src="https://fast.wistia.net/embed/iframe/n0xg4f7nnb?playerColor=2563eb&seo=true&videoFoam=true" title="The Secret To A Winning Product" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"choosing-what", title:"Choosing What To Sell", head:"Choosing What To Sell", intro:["How to pick your product","Match the product to the demand"], video:`<iframe src="https://fast.wistia.net/embed/iframe/losrr8ev2r?playerColor=2563eb&seo=true&videoFoam=true" title="Choosing What To Sell" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"winning-niches", title:"27 Industries Hiring Right Now", head:"27 Industries Hiring Right Now (Cheat Sheet)", intro:["High-demand digital product niches","27 proven markets with buyers ready"], video:`<iframe src="https://fast.wistia.net/embed/iframe/pj9ryjahsa?playerColor=2563eb&seo=true&videoFoam=true" title="27 Winning Niches" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>`,
