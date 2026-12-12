@@ -246,8 +246,10 @@ function render(){
   }
   // video
   const box=document.getElementById('vslBox');
-  if(L.video){ box.innerHTML=L.video; }
-  else{ box.innerHTML='<div class="ph"><div class="ic">🎬</div><div class="t">Your Video Is Playing</div><div class="s">Lesson video coming soon</div></div>'; }
+  const vslWrap=document.querySelector('.vsl');
+  if(L.video){ box.innerHTML=L.video; vslWrap.style.display=''; }
+  else if(L.docUrl){ vslWrap.style.display='none'; }   // resource/doc-only lesson — no video box
+  else{ vslWrap.style.display=''; box.innerHTML='<div class="ph"><div class="ic">🎬</div><div class="t">Your Video Is Playing</div><div class="s">Lesson video coming soon</div></div>'; }
   // optional resource/doc link below the video
   const docEl=document.getElementById('docLink');
   docEl.innerHTML = L.docUrl ? '<a href="'+L.docUrl+'" target="_blank" rel="noopener">📄 '+(L.docLabel||'Open The Resource')+'</a>' : '';
