@@ -39,6 +39,10 @@
   /* doc / resource link */
   .doclink{max-width:680px;margin:0 auto 18px;text-align:center;}
   .doclink:empty{display:none;}
+  /* video disclaimer (lesson 1) */
+  .vidnote{max-width:640px;margin:-10px auto 26px;text-align:center;font-size:.9rem;line-height:1.5;
+    color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:11px;padding:12px 18px;}
+  .vidnote b{color:#78350f;}
   .doclink a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:1rem;
     color:var(--blue);background:#eff4ff;border:1px solid #c7d7fb;border-radius:10px;padding:12px 20px;transition:background .1s;}
   .doclink a:hover{background:#e3ecff;}
@@ -110,6 +114,8 @@
   <div class="intro" id="intro"></div>
 
   <div class="vsl"><div class="box" id="vslBox"></div></div>
+
+  <div id="vidNote" class="vidnote">⚠️ <b>Please don’t refresh or close this page while the video is playing</b> — it can interrupt the training and you’ll lose your place. Let it play all the way through. 🙏</div>
 
   <div id="lessonBody" class="lbody"></div>
 
@@ -356,6 +362,8 @@ function render(){
   if(L.video){ setVideo(box, L.video); vslWrap.style.display=''; }
   else if(L.docUrl||L.body){ vslWrap.style.display='none'; }   // resource/doc/written lesson — no video box
   else{ vslWrap.style.display=''; box.innerHTML='<div class="ph"><div class="ic">🎬</div><div class="t">Your Video Is Playing</div><div class="s">Lesson video coming soon</div></div>'; }
+  // "don't refresh" disclaimer — lesson 1 only, and only when a video is actually showing
+  document.getElementById('vidNote').style.display = (n===1 && L.video) ? '' : 'none';
   // optional resource/doc link below the video
   const docEl=document.getElementById('docLink');
   docEl.innerHTML = L.docUrl ? '<a href="'+L.docUrl+'" target="_blank" rel="noopener">📄 '+(L.docLabel||'Open The Resource')+'</a>' : '';
