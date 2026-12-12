@@ -64,22 +64,9 @@
 <script>
 (function(){
   var CALENDLY = 'https://calendly.com/facelessfunnelchallenge-support/ffc-elite-onboarding';
-  var form = document.getElementById('applyForm');
-  var err  = document.getElementById('err');
-  var btn  = document.getElementById('submitBtn');
-  form.addEventListener('submit', function(e){
+  document.getElementById('applyForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var name  = document.getElementById('fullName').value.trim();
-    var email = document.getElementById('email').value.trim();
-    var phone = document.getElementById('phone').value.trim();
-    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if(!name || !okEmail){ err.style.display='block'; return; }
-    err.style.display='none';
-    btn.disabled = true; btn.textContent = 'Opening your calendar…';
-    // Pass the lead's details to Calendly so the booking is pre-filled
-    var url = CALENDLY + '?name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);
-    if(phone){ url += '&a1=' + encodeURIComponent(phone); } // Calendly custom question #1 (phone), if configured
-    window.location.href = url;
+    window.location.href = CALENDLY;
   });
 })();
 </script>
