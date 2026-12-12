@@ -51,6 +51,11 @@
   .lbody .n{padding:5px 0;font-size:1rem;line-height:1.5;}
   .lbody .n b{color:var(--navy);}
   .lbody .note{font-style:italic;color:var(--mut);margin:16px 0 4px;}
+  .lbody p{margin:10px 0;}
+  .lbody img{max-width:100%;height:auto;border-radius:10px;margin:14px 0;display:block;}
+  .lbody ul{margin:8px 0;padding-left:22px;}
+  .lbody li{padding:3px 0;}
+  .lbody .prompt{background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.9rem;line-height:1.5;color:#334155;margin:12px 0;white-space:pre-wrap;}
   @media(max-width:560px){.lbody{padding:20px 18px;}}
   /* buttons */
   .btns{display:flex;gap:16px;max-width:680px;margin:0 auto 10px;}
@@ -207,7 +212,41 @@ const SECTIONS = [
     { slug:"igbot", title:"The IG Comment Bot", head:"The IG Comment Bot", intro:["Auto-DM every commenter","Turn comments into sales"], video:`<iframe src="https://fast.wistia.net/embed/iframe/ad0aq85m7w?playerColor=2563eb&seo=true&videoFoam=true" title="The IG Comment Bot" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"reels-pack", title:"Viral Reels Pack To Re-Post", head:"Viral Reels Pack To Re-Post", intro:["Done-for-you viral reels","Just re-post and profit"], video:`<iframe src="https://fast.wistia.net/embed/iframe/f6p5u1zqne?playerColor=2563eb&seo=true&videoFoam=true" title="Viral Reels Pack" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>`, docUrl:"https://drive.google.com/drive/folders/1rc2UATPDDahYrIR2agiZE-G13AXcXBnv", docLabel:"Open The Viral Reels Pack" },
     { slug:"edit-reel", title:"How To Edit A Reel", head:"How To Edit A Reel", intro:["Edit a scroll-stopping reel","Fast, simple workflow"], video:`<iframe src="https://fast.wistia.net/embed/iframe/cpe6o05w7i?playerColor=2563eb&seo=true&videoFoam=true" title="How To Edit A Reel" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
-    { slug:"ai-content", title:"How To Create Unlimited Content With AI", head:"How To Create Unlimited Content With AI", intro:["Never run out of content","Let AI do the heavy lifting"], video:null },
+    { slug:"ai-content", title:"How To Create Unlimited Content With AI", head:"How To Make Unlimited Content With AI Influencers", intro:["Never run out of content","Let AI do the heavy lifting"], video:null,
+      body:`<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=800,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873067/file/84218bb0066c4df4ef8978acab3347f3.png" alt="AI influencer identities">
+<p><b>By the end of this process, you should have:</b></p>
+<ul><li>1 new photorealistic AI influencer identity</li><li>Multiple UGC-style images of that same character</li><li>Short videos generated from those images</li><li>Voice consistency across all videos</li></ul>
+<p><b>With this skill, you can:</b></p>
+<ul><li>Create a whole social media profile</li><li>If you're a creator, create UGC content for brands</li><li>If you're a brand, create your own UGC content in-house</li></ul>
+<h3>Step 1: Gather Reference Images</h3>
+<p>I like to create my influencer by merging the identities of multiple people. I usually use Pinterest for this. I search something simple like "average mom" and save three photos of different people I want to take features from. These references will be merged together to create one new identity.</p>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=800,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873080/file/b2192eec6eb73f44af16d6315ecc1c9d.png" alt="Reference photos">
+<h3>Step 2: Merge the References Into One New Identity</h3>
+<p>1. Once you have your references, bring them into Nano Banana. I'm using it inside Higgsfield.</p>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=500,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873083/file/81ea1f4617bcdd07f111683d8e7e9259.png" alt="Nano Banana">
+<p>2. Add your reference images and use the prompt below. This will merge them into one new photorealistic identity.</p>
+<p><b>Identity Merge Prompt (Nano Banana):</b></p>
+<div class="prompt">Create a photorealistic new human identity by blending facial and subtle physiological traits from three reference individuals into a cohesive, genetically plausible new person. Combine structural elements such as eye shape, brow geometry, nose bridge and tip, lip proportions, cheekbone placement, jawline contour, facial symmetry, and skin undertone into a unified identity that does not strongly resemble any single source. Frame the subject in a natural medium shot (mid-torso upward), standing or seated casually in a realistic modern living room UGC setting. The environment should feel lived-in but visually clean, with minimal foreground obstructions and clear subject separation. Natural posture, relaxed expression, and authentic everyday presence. Maintain realistic skin texture, micro-asymmetry, and anatomical accuracy. Avoid morphing artifacts, feature averaging softness, or uncanny symmetry. Ensure lighting interaction and bone structure transitions remain believable. The final identity should read as a real individual captured in a candid creator-style moment. Natural daylight or practical home lighting, smartphone realism, subtle lens imperfection, true-to-life color response. No stylized editorial lighting, no cinematic staging, no artificial compositing cues.</div>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=600,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873096/file/3963d25348b9a73208f489f446f232a9.png" alt="Merged identity">
+<p>❗️ The rest of the workflow builds upon this image, so don't rush this step. If the identity feels weak, generic, or fake, fix it here before moving on:</p>
+<ul><li>Try generating again</li><li>Try using a different combination of references</li><li>Edit specific elements of the image (e.g. "Change her hair color to blonde")</li></ul>
+<h3>Step 3: Place the Character Into UGC-Style Scenes</h3>
+<p>Once you have the character, place them inside different UGC-style settings.</p>
+<p>❌ You are not going for a polished studio campaign look here.<br>✅ You want believable phone camera UGC energy.</p>
+<p>Think: Front camera selfie · rear camera mirror shot · natural room setup · casual home environment · clean enough to feel real, imperfect enough to feel believable. To do this, we simply use prompts that force that outcome.</p>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=300,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873103/file/b1441635122e0beb11bb417d3ed6f2b6.png" alt="Car selfie scene">
+<div class="prompt">Transform the reference subject into a photorealistic raw smartphone selfie captured from front-facing camera perspective. The subject is in the driver's seat of her car, speaking directly to the camera in selfie mode with happy, storytelling energy. No platform UI or social media overlays. The subject faces the camera straight-on with shoulders square to the frame, as if she's recording a cheerful selfie video while parked. She wears casual mom attire - comfortable top, hair looking good. Both hands are free - NOT holding a phone. Camera angle is typical front-facing selfie perspective - slightly above eye level, close framing from mid-chest up. Car interior visible - steering wheel partially in frame, everyday mom car items visible. Lighting is natural daylight filtering through car windows. Expression shows genuine happiness and animated storytelling energy - like a mom excitedly sharing a success story with friends.</div>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=300,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873108/file/6308e1316972c893ed5983f0d6529d9d.png" alt="Kitchen scene">
+<div class="prompt">Transform the reference subject into a photorealistic raw smartphone selfie captured from front-facing camera perspective. The subject is in her family kitchen, speaking directly to the camera in selfie mode with confident, positive energy. No platform UI or social media overlays. She faces the camera straight-on, as if recording from her comfortable home kitchen. She wears nice casual home clothes - looking put-together and happy. Both hands are free - NOT holding a phone. Family kitchen background visible - nice counter space, organized family life. Warm, bright kitchen lighting mixed with natural window light. Expression shows enthusiasm and genuine excitement about sharing her discovery.</div>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=300,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873136/file/42be6baca71d7681b78724d0577babac.png" alt="Garden scene">
+<div class="prompt">Transform the reference subject into a photorealistic raw smartphone selfie captured from front-facing camera perspective. The subject is sitting at a patio table in her backyard garden area, speaking directly to the camera in selfie mode with relaxed, confident energy. No platform UI or social media overlays. She wears casual but nice outdoor clothes. Patio table visible in frame, beautiful garden/backyard background with greenery and outdoor furniture. Natural outdoor daylight - soft, flattering light. Expression shows genuine happiness and relaxed confidence - like a successful mom enjoying her space and wanting to share good news.</div>
+<h3>Step 4: Turn Images into Video with Kling 3.0</h3>
+<p>Once you have a set of strong UGC-style images, bring them into Kling 3.0. This is where you turn the still image into video.</p>
+<p>🎬 My workflow: Use Prompt Director GPT to describe what you want the character to say.</p>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=500,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873230/file/f713be83b861464321533032fdfb2fe6.jpg" alt="Prompt Director">
+<p>Take the generated prompt and use that inside Kling 3.0 (I use it inside Higgsfield).</p>
+<img src="https://statics.myclickfunnels.com/cdn-cgi/image/width=500,fit=scale-down,f=auto,q=80/https://statics.myclickfunnels.com/workspace/JmNrPW/image/23873278/file/98819756f62405a745a4636e3535f20a.jpg" alt="Kling 3.0">
+<p>Upload your image as start frame. Paste the video prompt from Prompt Director. Make sure audio is toggled on. Make sure Kling 3.0 is selected as the video model. Set the video duration to how long you think it would take for the character to say the lines. Generate.</p>` },
     { slug:"intro-ads", title:"How To Get Sales On Autopilot (Intro To Ads)", head:"How To Get Sales On Autopilot (Intro To Ads)", intro:["Put your sales on autopilot","The basics of paid ads"], video:`<iframe src="https://fast.wistia.net/embed/iframe/z98hf5yvv5?playerColor=2563eb&seo=true&videoFoam=true" title="Intro To Ads" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"first-ad", title:"Launch Your First Ad", head:"Launch Your First Ad", intro:["Launch your first profitable ad","Step-by-step setup"], video:`<iframe src="https://fast.wistia.net/embed/iframe/ecp9exe3oy?playerColor=2563eb&seo=true&videoFoam=true" title="Launch Your First Ad" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
   ]},
@@ -260,7 +299,7 @@ function render(){
   const box=document.getElementById('vslBox');
   const vslWrap=document.querySelector('.vsl');
   if(L.video){ setVideo(box, L.video); vslWrap.style.display=''; }
-  else if(L.docUrl){ vslWrap.style.display='none'; }   // resource/doc-only lesson — no video box
+  else if(L.docUrl||L.body){ vslWrap.style.display='none'; }   // resource/doc/written lesson — no video box
   else{ vslWrap.style.display=''; box.innerHTML='<div class="ph"><div class="ic">🎬</div><div class="t">Your Video Is Playing</div><div class="s">Lesson video coming soon</div></div>'; }
   // optional resource/doc link below the video
   const docEl=document.getElementById('docLink');
@@ -282,7 +321,7 @@ function render(){
     html+='<div class="sec"><h2>'+s.day+': '+s.name+'</h2><ul>';
     s.lessons.forEach(l=>{ idx++;
       const ck=done.includes(l.slug)?' <span class="ck">✓</span>':'';
-      const cls=[]; if(idx===n)cls.push('active'); if(l.video||l.docUrl)cls.push('built');
+      const cls=[]; if(idx===n)cls.push('active'); if(l.video||l.docUrl||l.body)cls.push('built');
       const attr=cls.length?' class="'+cls.join(' ')+'"':'';
       html+='<li'+attr+'><a href="?l='+idx+'">'+l.title+'</a>'+ck+'</li>';
     });
