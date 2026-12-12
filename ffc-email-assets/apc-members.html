@@ -137,8 +137,8 @@ const SECTIONS = [
   { day:"Day 2", name:"Your Product & AI Tools", lessons:[
     { slug:"27-industries", title:"27 Industries Hiring Right Now", head:"27 Industries Hiring Right Now (Cheat Sheet)", intro:["Where the demand is today","How to pick your lane"], video:null },
     { slug:"ai-tools",  title:"The Only AI Tools You Need",       head:"The Only AI Tools You Need", intro:["Claude for web design","Muse for ads","Claude for Zapier & automations"], video:null },
-    { slug:"secret-winning", title:"The Secret To A Winning Product", head:"The Secret To A Winning Product", intro:["What separates winners from duds","The criteria every product must hit"], video:null },
-    { slug:"choosing-what", title:"Choosing What To Sell", head:"Choosing What To Sell", intro:["How to pick your product","Match the product to the demand"], video:null },
+    { slug:"secret-winning", title:"The Secret To A Winning Product", head:"The Secret To A Winning Product", intro:["What separates winners from duds","The criteria every product must hit"], video:`<iframe src="https://fast.wistia.net/embed/iframe/n0xg4f7nnb?playerColor=2563eb&seo=true&videoFoam=true" title="The Secret To A Winning Product" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
+    { slug:"choosing-what", title:"Choosing What To Sell", head:"Choosing What To Sell", intro:["How to pick your product","Match the product to the demand"], video:`<iframe src="https://fast.wistia.net/embed/iframe/losrr8ev2r?playerColor=2563eb&seo=true&videoFoam=true" title="Choosing What To Sell" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
     { slug:"winning-products", title:"How To Find Winning Products", head:"How To Find Winning Products", intro:["What makes a product sell","Where to find proven winners"], video:null },
     { slug:"winning-niches", title:"27 Winning Niches", head:"27 Winning Niches", intro:["High-demand digital product niches","27 proven markets with buyers ready"], video:`<iframe src="https://fast.wistia.net/embed/iframe/pj9ryjahsa?playerColor=2563eb&seo=true&videoFoam=true" title="27 Winning Niches" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>`,
       body:`<h3>High-Demand Digital Product Niches</h3>
@@ -187,8 +187,8 @@ const SECTIONS = [
 <div class="n">✅ Disney Trip Planning Toolkit</div>
 <div class="n">✅ Spanish Language Bootcamp</div>
 <div class="n">✅ Ultimate Puppy Training Guide</div>` },
-    { slug:"digital-ninja", title:"Digital Ninja Training (Competitor Spy Tool)", head:"Digital Ninja Training — Competitor Spy Tool", intro:["Spy on what's already selling","Model proven winners"], video:null },
-    { slug:"dfy-pack",  title:"Access 50+ DFY Products", head:"Access 50+ DFY Products", intro:["Your library of done-for-you products","Pick one, launch, promote"], video:null },
+    { slug:"digital-ninja", title:"Digital Ninja Training (Competitor Spy Tool)", head:"Digital Ninja Training — Competitor Spy Tool", intro:["Spy on what's already selling","Model proven winners"], video:`<iframe src="https://fast.wistia.net/embed/iframe/hue8bmyp6x?playerColor=2563eb&seo=true&videoFoam=true" title="Digital Ninja Training" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
+    { slug:"dfy-pack",  title:"Access 50+ DFY Products", head:"Access 50+ DFY Products", intro:["Your library of done-for-you products","Pick one, launch, promote"], video:null, docUrl:"https://drive.google.com/file/d/1Jum-m19RaQELYCd8uPcgfOGR8TpRr5R3/view?usp=sharing", docLabel:"Access The 50+ DFY Products" },
     { slug:"affiliate-pack", title:"Access 50+ Affiliate Products", head:"Access 50+ Affiliate Products", intro:["Proven products to promote for commission","No product creation needed"], video:null },
     { slug:"steal-model", title:"Steal My 7-Figure Business Model", head:"Steal My 7-Figure Business Model", intro:["The exact model, start to finish","Why it works in an AI world"], video:`<iframe src="https://fast.wistia.net/embed/iframe/1e51iaudgd?playerColor=2563eb&seo=true&videoFoam=true" title="Steal My 7-Figure Business Model" allow="autoplay; fullscreen" allowtransparency="true" frameborder="0" scrolling="no"></iframe>` },
   ]},
@@ -268,7 +268,7 @@ function render(){
     html+='<div class="sec"><h2>'+s.day+': '+s.name+'</h2><ul>';
     s.lessons.forEach(l=>{ idx++;
       const ck=done.includes(l.slug)?' <span class="ck">✓</span>':'';
-      const cls=[]; if(idx===n)cls.push('active'); if(l.video)cls.push('built');
+      const cls=[]; if(idx===n)cls.push('active'); if(l.video||l.docUrl)cls.push('built');
       const attr=cls.length?' class="'+cls.join(' ')+'"':'';
       html+='<li'+attr+'><a href="?l='+idx+'">'+l.title+'</a>'+ck+'</li>';
     });
