@@ -244,6 +244,20 @@
 
   var MAXW = 44; // sum of max risk points across questions (used to normalize)
   var answers = [], idx = 0, roleChoice = null;
+
+  // ---- Anonymous submission logging (Supabase upsert, one growing row per session) ----
+  var answerLabels = [];
+  var APCQ_SB_URL = "https://cmefzycouallezhohvro.supabase.co/rest/v1/quiz_submissions?on_conflict=sid";
+  var APCQ_SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtZWZ6eWNvdWFsbGV6aG9odnJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3MDEwMTYsImV4cCI6MjA5OTI3NzAxNn0.JFnrwgYURZmF7VUcs0yComZTHlejxdQ-5PAKhszRPAk";
+  var APCQ_SID = (function(){ try{ var k="apcq_sid", v=sessionStorage.getItem(k); if(!v){ v=Date.now().toString(36)+Math.random().toString(36).slice(2,8); sessionStorage.setItem(k,v); } return v; }catch(e){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); } })();
+  function apcLog(done, risk){
+    try{
+      var p={ sid:APCQ_SID, updated_at:new Date().toISOString(), reached: done ? "Completed" : ((idx+1)+"/"+QUESTIONS.length) };
+      if(risk) p.risk=risk;
+      for(var i=0;i<answerLabels.length;i++){ if(answerLabels[i]!=null) p["q"+(i+1)]=answerLabels[i]; }
+      fetch(APCQ_SB_URL,{ method:"POST", keepalive:true, headers:{ "apikey":APCQ_SB_KEY, "Authorization":"Bearer "+APCQ_SB_KEY, "Content-Type":"application/json", "Prefer":"resolution=merge-duplicates,return=minimal" }, body:JSON.stringify(p) }).catch(function(){});
+    }catch(e){}
+  }
   var qs = function(s){return document.querySelector(s);};
   var qScreen=qs("#apc-quizScreen"), aScreen=qs("#apc-analyzeScreen"), rScreen=qs("#apc-resultScreen");
 
@@ -256,7 +270,7 @@
     item.o.forEach(function(opt,oi){
       var b=document.createElement("button");
       b.className="apc-opt"; b.textContent=opt[0];
-      b.onclick=function(){ answers[idx]=opt[1]; if(idx===0){ roleChoice=oi; } next(); };
+      b.onclick=function(){ answerLabels[idx]=opt[0]; answers[idx]=opt[1]; if(idx===0){ roleChoice=oi; } apcLog(false); next(); };
       box.appendChild(b);
     });
     qs("#apc-back").disabled = (idx===0);
@@ -307,6 +321,7 @@
     var band, cls;
     if(pct>=78){ band="URGENT"; cls="red"; }
     else { band="HIGH"; cls="amber"; }
+    apcLog(true, band+" ("+pct+"/100)");
 
     qs("#apc-bandText").textContent=band;
     qs("#apc-bandText").className="apc-band "+cls;
