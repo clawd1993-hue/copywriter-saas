@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2030 Plan — Quiz Submissions</title>
+<style>
+  :root{ --blue:#2563eb; --green:#16a34a; --ink:#0f172a; --mut:#64748b; --line:#e2e8f0; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; color:var(--ink); background:#f6f8fb; }
+  header{ background:linear-gradient(120deg,var(--blue),var(--green)); color:#fff; padding:18px 20px; }
+  header h1{ margin:0; font-size:19px; font-weight:800; letter-spacing:.2px; }
+  header .sub{ margin-top:3px; font-size:13px; opacity:.9; }
+  .bar{ display:flex; gap:18px; align-items:center; flex-wrap:wrap; padding:12px 20px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  .stat{ font-size:13px; color:var(--mut); }
+  .stat b{ color:var(--ink); font-size:18px; display:block; line-height:1.1; }
+  .bar .right{ margin-left:auto; display:flex; gap:10px; align-items:center; }
+  button{ font:inherit; font-size:13px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 13px; border-radius:8px; cursor:pointer; }
+  button:hover{ background:#f1f5f9; }
+  .wrap{ overflow:auto; padding:0 0 60px; }
+  table{ border-collapse:collapse; width:100%; font-size:13px; white-space:nowrap; }
+  th,td{ padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  thead th{ position:sticky; top:0; background:#eef2f7; color:#334155; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.4px; z-index:2; }
+  tbody tr:nth-child(even){ background:#fbfcfe; }
+  tbody tr:hover{ background:#eff6ff; }
+  td.empty{ color:#cbd5e1; }
+  .pill{ display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .pill.done{ background:#dcfce7; color:#166534; }
+  .pill.part{ background:#fef3c7; color:#92400e; }
+  .risk-urgent{ color:#b91c1c; font-weight:700; }
+  .risk-high{ color:#b45309; font-weight:700; }
+  .time{ color:var(--mut); }
+  .loading,.err{ padding:40px 20px; color:var(--mut); font-size:14px; }
+  .err{ color:#b91c1c; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>2030 Plan — Quiz Submissions</h1>
+    <div class="sub">Anonymous. One row per person · answers left → right · a row stops where they quit.</div>
+  </header>
+  <div class="bar">
+    <div class="stat">Total<b id="st-total">—</b></div>
+    <div class="stat">Completed<b id="st-done">—</b></div>
+    <div class="stat">Completion rate<b id="st-rate">—</b></div>
+    <div class="right">
+      <span class="stat" id="st-updated"></span>
+      <label class="stat"><input type="checkbox" id="auto" checked> auto-refresh</label>
+      <button id="refresh">↻ Refresh</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="loading" id="msg">Loading…</div>
+    <table id="tbl" style="display:none">
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+
+<script>
+  var SB_URL="https://cmefzycouallezhohvro.supabase.co/rest/v1/quiz_submissions";
+  var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtZWZ6eWNvdWFsbGV6aG9odnJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3MDEwMTYsImV4cCI6MjA5OTI3NzAxNn0.JFnrwgYURZmF7VUcs0yComZTHlejxdQ-5PAKhszRPAk";
+  var COLS=[
+    {k:"updated_at", h:"Time"},
+    {k:"reached",    h:"Reached"},
+    {k:"risk",       h:"Risk"},
+    {k:"q1", h:"Q1 Role"},{k:"q2", h:"Q2 Repetitive"},{k:"q3", h:"Q3 AI use"},
+    {k:"q4", h:"Q4 Belief"},{k:"q5", h:"Q5 Runway"},{k:"q6", h:"Q6 5yr conf."},
+    {k:"q7", h:"Q7 Upskill hrs"},{k:"q8", h:"Q8 Income"},{k:"q9", h:"Q9 Goal"},
+    {k:"q10",h:"Q10 Learn style"},{k:"q11",h:"Q11 Follow plan"},{k:"q12",h:"Q12 Invest"}
+  ];
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+  function fmtTime(s){ if(!s) return ""; var d=new Date(s); if(isNaN(d)) return esc(s);
+    return d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}); }
+
+  function buildHead(){
+    var h=document.getElementById("head"); h.innerHTML="";
+    COLS.forEach(function(c){ var th=document.createElement("th"); th.textContent=c.h; h.appendChild(th); });
+  }
+  function cell(row,c){
+    var v=row[c.k];
+    if(c.k==="updated_at") return '<td class="time">'+esc(fmtTime(v))+'</td>';
+    if(c.k==="reached"){ var done=v==="Completed"; return '<td><span class="pill '+(done?"done":"part")+'">'+esc(v||"—")+'</span></td>'; }
+    if(c.k==="risk"){ var cl=/URGENT/.test(v||"")?"risk-urgent":(/HIGH/.test(v||"")?"risk-high":""); return '<td class="'+cl+'">'+esc(v||"—")+'</td>'; }
+    if(v==null||v==="") return '<td class="empty">·</td>';
+    return '<td>'+esc(v)+'</td>';
+  }
+  function render(rows){
+    document.getElementById("tbl").style.display=rows.length?"table":"none";
+    document.getElementById("msg").style.display=rows.length?"none":"block";
+    if(!rows.length){ document.getElementById("msg").textContent="No submissions yet."; }
+    var b=document.getElementById("body"); b.innerHTML="";
+    rows.forEach(function(r){ var tr=document.createElement("tr");
+      tr.innerHTML=COLS.map(function(c){return cell(r,c);}).join(""); b.appendChild(tr); });
+    var total=rows.length, done=rows.filter(function(r){return r.reached==="Completed";}).length;
+    document.getElementById("st-total").textContent=total;
+    document.getElementById("st-done").textContent=done;
+    document.getElementById("st-rate").textContent=total?Math.round(done/total*100)+"%":"—";
+    document.getElementById("st-updated").textContent="updated "+new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+  }
+  function load(){
+    fetch(SB_URL+"?select=*&order=updated_at.desc&limit=2000",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(render)
+      .catch(function(e){ document.getElementById("tbl").style.display="none";
+        var m=document.getElementById("msg"); m.style.display="block"; m.className="err"; m.textContent="Error loading: "+e.message; });
+  }
+  buildHead(); load();
+  document.getElementById("refresh").onclick=load;
+  setInterval(function(){ if(document.getElementById("auto").checked) load(); }, 15000);
+</script>
+</body>
+</html>
