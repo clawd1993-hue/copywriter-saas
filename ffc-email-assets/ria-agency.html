@@ -68,11 +68,12 @@
 .rc .flow .end{background:rgba(61,220,132,.1);border-color:rgba(61,220,132,.3)}
 .rc .flow .end b{background:var(--green)}
 /* strip */
-.rc .strip{background:var(--ink2);border-top:1px solid var(--linel);border-bottom:1px solid var(--linel);padding:22px 0}
-.rc .strip .wrap{display:flex;justify-content:center;gap:18px 40px;flex-wrap:wrap}
-.rc .strip div{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;font-weight:500}
-.rc .strip span{color:var(--mutedl);font-weight:400}
-.rc .strip i{font-style:normal;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:14px}
+.rc .strip{background:var(--ink2);border-top:1px solid var(--linel);border-bottom:1px solid var(--linel);padding:34px 0}
+.rc .strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px}
+.rc .strip .big{display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--linel)}
+.rc .strip .big b{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:64px;line-height:1;color:var(--gold);letter-spacing:-.02em;flex:none}
+.rc .strip .big span{display:flex;flex-direction:column;gap:4px;color:var(--mutedl);font-size:15px;line-height:1.3}
+.rc .strip .big strong{color:#fff;font-size:22px;font-weight:600;letter-spacing:-.01em}
 /* who */
 .rc .who{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
 .rc .who div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 22px 60px;position:relative;font-size:16.5px;font-weight:500;color:var(--ink)}
@@ -185,6 +186,9 @@
 @media(max-width:900px){
  .rc .hgrid,.rc .fgrid,.rc .pay, .rc .quotes,.rc .get,.rc .founder{grid-template-columns:1fr}
  .rc .proof{grid-template-columns:1fr 1fr}
+ .rc .strip .wrap{grid-template-columns:1fr;gap:12px}
+ .rc .strip .big{padding:20px 22px;gap:18px}
+ .rc .strip .big b{font-size:52px}
  .rc .fphoto{max-width:320px}
  .rc .links a:not(.btn){display:none}
  .rc .logo{font-size:15px}
@@ -242,10 +246,8 @@
 
 <!-- STRIP -->
 <div class="strip"><div class="wrap">
- <div><i>$0</i>No setup fee <span>for the 30-day pilot</span></div>
- <div><i>0</i>Retainers <span>in the first 30 days</span></div>
- <div><i>✓</i>CCO-reviewed <span>before anything goes live</span></div>
- <div><i>🔒</i>You own <span>the funnel, the data, the clients</span></div>
+ <div class="big"><b>$0</b><span><strong>Setup fee</strong>for the 30-day pilot</span></div>
+ <div class="big"><b>$0</b><span><strong>Retainers</strong>in the first 30 days</span></div>
 </div></div>
 
 <!-- WHO -->
