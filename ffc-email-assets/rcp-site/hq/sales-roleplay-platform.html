@@ -62,7 +62,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
- <span class="kick">project to start · not started · brief + skeleton plan + KB</span>
+ <span class="kick">project to start · step 0 = CloserGym teardown · brief + skeleton + KB</span>
  <h1>AI Sales Roleplay Platform</h1>
  <p>Internal · HNW Acquisition · not for distribution</p>
  <div class="meta">Source: <code style="color:#C9D2E3">sales-roleplay-platform.md</code> · rendered 2026-12-16</div>
@@ -77,6 +77,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <a class="l3" href="#a6-warrens-pushbacks-michael-has-not-ruled">A6 · Warren&#x27;s pushbacks (Michael has not ruled)</a>
 <a class="l3" href="#a7-how-the-kb-plugs-into-the-build-added-2026-12-16-after-the-doc-arrived">A7 · How the KB plugs into the build (added 2026-12-16 after the doc arrived)</a>
 <a class="l3" href="#b6-knowledge-base-we-already-have-on-disk-feeds-the-personas-evaluator">B6 · Knowledge base we already have on disk (feeds the personas + evaluator)</a>
+<a class="l3" href="#next-action">Next action</a>
 <a class="l3" href="#open-questions-for-michael">Open questions for Michael</a>
 <a class="l2" href="#b-michaels-brief-2026-12-16-0238-verbatim">B · Michael&#x27;s brief (2026-12-16 02:38, verbatim)</a>
 <a class="l3" href="#1-core-functionality">1. Core functionality</a>
@@ -201,14 +202,13 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 - Objection drill mode (one objection, 3 minutes).</p>
 <p><strong>Later:</strong> manager dashboard (members, script/KB uploads, offer config, custom rubric, scenario assignment, trends, leaderboard) · phone-number dial-in so it rings like a real call · multi-language · client-facing version (A6).</p>
 <h3 id="a5-roadmap-hours-of-focused-build-not-calendar-weeks">A5 · Roadmap (hours of focused build, not calendar weeks)</h3>
-<ol start="0">
-<li><strong>Bake-off (1–2 days):</strong> one cold-call persona, same script, run on ElevenLabs Agents vs Realtime 2.1 vs Realtime mini. Measure: latency to first word, interruption handling, "does it feel like a phone call", persona consistency over 10 minutes, actual $/min from the bills. Pick one. Michael does 3 calls on each and votes.</li>
-<li><strong>Cold call MVP (3–5 days):</strong> persona generator, gatekeeper handover, recording, evaluator. Internal use starts here; Beverly and Michael practise on it instead of burning CPAs.</li>
-<li><strong>Discovery (2–3 days):</strong> backstory depth, reveal-gating by trust, booking logic.</li>
-<li><strong>Pitch &amp; Close (3–4 days):</strong> objection generation from persona + conversation, persuadability rules, continuation memory, unqualified prospects that should not close.</li>
-<li><strong>Dashboard v1 (3–5 days):</strong> list calls, scores over time, weak spots per rep, leaderboard.</li>
-<li><strong>Dial-in + client version:</strong> only if A6 is a yes.</li>
-</ol>
+<p><strong>Step 0 (Michael, 2026-12-16 03:08): deep-research CloserGym first. We are recreating that tool.</strong> Before any bake-off or code: pull everything public on CloserGym (closergym.com product pages incl. the AI Script Trainer, pricing, docs/help centre, demo videos, YouTube walkthroughs, reviews, Reddit/LinkedIn chatter, job posts, changelog, any API or integration docs) and Hyperbound as the comparison. Output a teardown on this page: feature inventory per call type, how they do persona setup / difficulty / objection drills / scoring / manager dashboard, what the UX looks like screen by screen, what reps complain about, pricing and seat model, and which voice stack they appear to run on. Then mark each feature: copy / improve / skip for MVP. The build plan below gets re-cut against that teardown.
+0. <strong>Bake-off (1–2 days):</strong> one cold-call persona, same script, run on ElevenLabs Agents vs Realtime 2.1 vs Realtime mini. Measure: latency to first word, interruption handling, "does it feel like a phone call", persona consistency over 10 minutes, actual $/min from the bills. Pick one. Michael does 3 calls on each and votes.
+1. <strong>Cold call MVP (3–5 days):</strong> persona generator, gatekeeper handover, recording, evaluator. Internal use starts here; Beverly and Michael practise on it instead of burning CPAs.
+2. <strong>Discovery (2–3 days):</strong> backstory depth, reveal-gating by trust, booking logic.
+3. <strong>Pitch &amp; Close (3–4 days):</strong> objection generation from persona + conversation, persuadability rules, continuation memory, unqualified prospects that should not close.
+4. <strong>Dashboard v1 (3–5 days):</strong> list calls, scores over time, weak spots per rep, leaderboard.
+5. <strong>Dial-in + client version:</strong> only if A6 is a yes.</p>
 <h3 id="a6-warrens-pushbacks-michael-has-not-ruled">A6 · Warren's pushbacks (Michael has not ruled)</h3>
 <ol>
 <li><strong>Build vs buy, honestly.</strong> For a team of 2–4 for the next 6 months, Hyperbound/CloserGym is ~$1–3k total and zero build time. Building costs 2–3 weeks of Clawd/Warren focus that is currently pointed at client #1. The case for building is not cost. It is: (a) RIA-specific personas, our scripts, our rubric, our hidden-objection list, which no vendor has; (b) <strong>the same engine, flipped, is a client-facing product</strong>: the advisor practises the Retirement Map Call against a simulated $1M retiree before our setter sends them real ones. That is a line item in the install and a retention hook. If (b) is real, build. If it's only (a), buy for now and build when there are 5+ reps.</li>
@@ -286,6 +286,8 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <li><code>memory/hormozi-dump-3.md</code> (objections), <code>memory/clawd-devils-advocate-2026-11-10.md</code> (the six killers = hidden objections), <code>HNWA-USPS.md</code> + <code>memory/competitors.md</code> ("we already use an agency" personas), <code>memory/ria-offer-locked-terms.md</code> (offer config).</li>
 <li><code>practice/CPA-COLD-CALL.md</code>, <code>practice/CPA-CALL-1.md</code> — the practice variants.</li>
 </ul>
+<h3 id="next-action">Next action</h3>
+<p>CloserGym teardown (Step 0 above). Warren runs it headless the same way as the Ad Library sweep; result lands as a new section on this page plus <code>research/closergym-teardown.md</code>. Not started yet; waiting for the go, since Michael has said this project sits behind client #1.</p>
 <h3 id="open-questions-for-michael">Open questions for Michael</h3>
 <ul>
 <li>Is the client-facing version (advisor practises the Map Call) a yes? That decides build vs buy.</li>
