@@ -26,7 +26,7 @@ const st=document.getElementById("st");[...new Set(D.map(r=>r.state))].sort().fo
 const fmt=n=>"$"+(n/1e6).toFixed(1)+"M";
 function render(){const q=document.getElementById("q").value.toLowerCase(),s=st.value;let rows=D.filter(r=>(!s||r.state===s)&&(!q||(r.firm+" "+r.city+" "+r.state).toLowerCase().includes(q)));
 rows.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*sd});
-document.getElementById("tb").innerHTML=rows.map(r=>`<tr><td>${r.firm}</td><td>${r.city}</td><td>${r.state}</td><td class="r">${fmt(r.aum_usd)}</td><td class="r">${r.staff}</td><td class="r">${r.indiv+r.hnw}</td><td class="ph">${r.phone}</td><td class="w">${r.website?`<a href="${r.website.startsWith("http")?r.website:"https://"+r.website}" target="_blank">${r.website.replace(/^https?:\/\/(www\.)?/,"")}</a>`:""}</td></tr>`).join("");
+document.getElementById("tb").innerHTML=rows.map(r=>`<tr><td>${r.firm}</td><td>${r.city}</td><td>${r.state}</td><td class="r">${fmt(r.aum_usd)}</td><td class="r">${r.staff}</td><td class="r">${r.indiv+r.hnw}</td><td class="ph">${r.phone}</td><td class="w">${r.website?`<a href="${r.website.startsWith("http")?r.website:"https://"+r.website}" target="_blank">${r.website.toLowerCase().replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")}</a>`:""}</td></tr>`).join("");
 document.getElementById("cnt").textContent=rows.length}
 document.getElementById("q").oninput=render;st.onchange=render;document.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;sd=(sk===k)?-sd:(k==="aum_usd"||k==="staff"||k==="indiv"?-1:1);sk=k;render()});render();
 </script></body></html>
