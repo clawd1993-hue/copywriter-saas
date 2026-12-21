@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="shortcut icon" href="/favicon.ico">
-<title>GHL Setup · HNW Acquisition</title>
+<title>GHL Setup · scripts + wiring · HNW Acquisition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +30,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .doc>*:first-child{margin-top:0}
 .doc h2{font-family:'Fraunces',Georgia,serif;font-size:32px;line-height:1.1;margin:64px 0 18px;padding-top:22px;border-top:2px solid var(--ink);letter-spacing:-.01em}
 .doc h2:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block;margin:10px 0}
 .doc h3{font-family:'Fraunces',Georgia,serif;font-size:22px;margin:36px 0 12px}
 .doc h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
 .doc p{margin:0 0 14px}
@@ -61,17 +62,17 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
- <span class="kick">Numbers, setter, per-client playbook</span>
- <h1>GHL Setup</h1>
+ <span class="kick">Setter scripts, per-client playbook, numbers</span>
+ <h1>GHL Setup · scripts + wiring</h1>
  <p>Internal · HNW Acquisition · not for distribution</p>
- <div class="meta">Source: <code style="color:#C9D2E3">GHL-SETUP.md</code> · rendered 2026-11-26</div>
+ <div class="meta">Source: <code style="color:#C9D2E3">GHL-SETUP.md</code> · rendered 2026-12-21</div>
 </div></header>
 <div class="lay">
  <nav class="toc"><p class="t">On this page</p><a class="l2" href="#0-status-updated-2026-11-16-2135-numbers-live-voice-working-recorded-toll-free-verification-pending-setter-workflow-next">0 · Status (updated 2026-11-16 21:35: numbers live, voice working + recorded, toll-free verification pending; setter workflow next)</a>
 <a class="l2" href="#1-architecture-one-agency-one-sub-account-per-client">1 · Architecture: one agency, one sub-account per client</a>
 <a class="l2" href="#2-ghl-build-previews-sub-account-warren-once-michael-shares-agency-login">2 · GHL build — Previews sub-account (Warren, once Michael shares agency login)</a>
 <a class="l2" href="#2b-per-client-sub-account-playbook-day-0-after-a-close-client-does-zero-steps">2b · Per-client sub-account playbook (day 0 after a close) — client does ZERO steps</a>
-<a class="l2" href="#3-preview-mode-setter-script-draft">3 · Preview-mode setter script ⚡ draft</a>
+<a class="l2" href="#outbound-numbers-2026-12-21">Outbound numbers (2026-12-21)</a>
 <a class="l2" href="#3b-setter-expansion-michael-2026-11-12-after-sms-is-live">3b · Setter expansion (Michael 2026-11-12, after SMS is live)</a>
 <a class="l2" href="#4-wiring-already-in-the-template">4 · Wiring already in the template</a></nav>
  <main class="doc"><p><strong>Goal:</strong> an RIA fills in his own preview form → his phone buzzes in seconds → the AI setter runs the flow → ends by booking Michael's 5-min call. The product demos itself.
@@ -198,8 +199,62 @@ v1 · 2026-11-11 · Michael approved ("ok do it").</p>
 <li><em>Only if the firm insists on a local area code:</em> buy a local number, ask for their CP-575 upload + one e-sign in our onboarding form, file 10DLC under their EIN (1–3 weeks), keep toll-free as the bridge.</li>
 </ol>
 <hr />
-<h2 id="3-preview-mode-setter-script-draft">3 · Preview-mode setter script <span class="wd" title="Warren draft — Michael sharpens">⚡ draft</span></h2>
-<p><strong>Identity rule:</strong> until a firm signs, the setter is <em>HNW Acquisition</em>, never "[Firm]". We're showing the advisor what his retirees would get, so the voice is the concierge, but the sender is us.</p>
+<h2 id="outbound-numbers-2026-12-21">Outbound numbers (2026-12-21)</h2>
+<p>Bought by Clawd 12-21 on the HNW Acquisition sub-account, $1.03/mo each. Recording ON, no announcement (Michael's ruling 11-16, reaffirmed 12-21). Inbound left on GHL default (voicemail; nobody rings).</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Number</th>
+<th>GHL friendly name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA</td>
+<td>+1 424-383-6856</td>
+<td>Outbound – CA</td>
+</tr>
+<tr>
+<td>TX</td>
+<td>+1 945-298-4507</td>
+<td>Outbound – TX</td>
+</tr>
+<tr>
+<td>NY</td>
+<td>+1 516-271-4351</td>
+<td>Outbound – NY</td>
+</tr>
+<tr>
+<td>PA</td>
+<td>+1 412-822-9309</td>
+<td>Outbound – PA</td>
+</tr>
+<tr>
+<td>IL</td>
+<td>+1 872-639-7946</td>
+<td>Outbound – IL</td>
+</tr>
+<tr>
+<td>OH</td>
+<td>+1 216-242-4358</td>
+<td>Outbound – OH</td>
+</tr>
+<tr>
+<td>FL + all other states</td>
+<td>+1 786-833-9820</td>
+<td>(original local)</td>
+</tr>
+<tr>
+<td>Texting only</td>
+<td>+1 833-954-5093</td>
+<td>toll-free</td>
+</tr>
+</tbody>
+</table>
+<p>Rule: setter picks the number matching the prospect's state in the dialer ("Dial from" column on the practice sheet + <code>dial_from</code> in the pool CSV). If a number's pickup rate drops, rotate it out and buy a fresh one in the same area code. To do: Free Caller Registry submission for all 7 calling numbers (Clawd preparing the form); confirm unanswered calls hit voicemail not the 123-555-0123 placeholder.</p>
+<p><span class="wd" title="Warren draft — Michael sharpens">⚡ draft</span>
+<strong>Identity rule:</strong> until a firm signs, the setter is <em>HNW Acquisition</em>, never "[Firm]". We're showing the advisor what his retirees would get, so the voice is the concierge, but the sender is us.</p>
 <p><strong>Message 1 (auto, 20s after submit)</strong></p>
 <blockquote>
 <p>Hey [First], it's the concierge from HNW Acquisition 👋 You just registered on the class page we built for [Firm]. This is exactly what your retirees see.</p>
