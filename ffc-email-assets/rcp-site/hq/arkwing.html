@@ -62,7 +62,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
- <span class="kick">Master build brief · 6 steps · checklists</span>
+ <span class="kick">Master build brief · 4 steps · checklists</span>
  <h1>ARKWING · HNWA Delivery System</h1>
  <p>Internal · HNW Acquisition · not for distribution</p>
  <div class="meta">Source: <code style="color:#C9D2E3">HNWA-DELIVERY-SYSTEM-ARKWING.md</code> · rendered 2026-12-21</div>
@@ -75,9 +75,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <a class="l3" href="#1-content-plan-hormozi-bot-michael-owns-in-his-google-docs">1 · Content plan (Hormozi bot) — Michael owns, in his Google Docs</a>
 <a class="l3" href="#2-ghl-client-snapshot-claude-cli-builds-michael-publishes">2 · GHL client snapshot — Claude CLI builds, Michael publishes</a>
 <a class="l3" href="#3-onboarding-landing-page-warren">3 · Onboarding landing page (Warren)</a>
-<a class="l3" href="#4-multi-tenant-setter-crm-ai-setter-brain-clawd-architecture-claude-cli-build">4 · Multi-tenant Setter CRM + AI Setter brain — Clawd architecture, Claude CLI build</a>
-<a class="l3" href="#5-sim-personas-compliance-pack">5 · Sim personas + compliance pack</a>
-<a class="l3" href="#6-ghl-wiring-rollout">6 · GHL wiring + rollout</a>
+<a class="l3" href="#4-multi-tenant-setter-crm-ai-setter-brain-clawd-architecture-claude-cli-build-includes-testing-rollout">4 · Multi-tenant Setter CRM + AI Setter brain — Clawd architecture, Claude CLI build (includes testing + rollout)</a>
 <a class="l2" href="#what-this-project-is-full-breadth">🎯 WHAT THIS PROJECT IS (full breadth)</a>
 <a class="l2" href="#multi-tenant-setter-crm-the-spec">🖥️ MULTI-TENANT SETTER CRM — THE SPEC</a>
 <a class="l2" href="#source-of-truth-cross-refs">📎 SOURCE OF TRUTH / CROSS-REFS</a></nav>
@@ -91,9 +89,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <li>Content plan (Hormozi bot)</li>
 <li>GHL client snapshot</li>
 <li>Onboarding landing page (Warren)</li>
-<li>Multi-tenant Setter CRM + AI Setter brain (brain starts as Clawd's voice/comprehension spike on the FFC engine; full mission-brief brain only if that's not enough)</li>
-<li>Sim personas + compliance pack</li>
-<li>GHL wiring + rollout</li>
+<li>Multi-tenant Setter CRM + AI Setter brain</li>
 </ol>
 <h2 id="decisions-michael-2026-12-21-2117">✅ DECISIONS (Michael, 2026-12-21 21:17)</h2>
 <ul>
@@ -140,7 +136,7 @@ Refs: <code>GHL-SETUP.md</code> §2b, <code>GHL-PLAN.md</code>, <code>FUNNEL-FLO
 <li class="todo"><span class="box"></span>Linked from the client snapshot welcome email
 Refs: <code>ONBOARDING-DELIVERY.md</code>, <code>LIVE-RENDER-IFRAME-SOP.md</code>, <code>BRAND-BOOK.md</code>, <code>FUNNEL-BUILDER-SOP.md</code>.</li>
 </ul>
-<h3 id="4-multi-tenant-setter-crm-ai-setter-brain-clawd-architecture-claude-cli-build">4 · Multi-tenant Setter CRM + AI Setter brain — Clawd architecture, Claude CLI build</h3>
+<h3 id="4-multi-tenant-setter-crm-ai-setter-brain-clawd-architecture-claude-cli-build-includes-testing-rollout">4 · Multi-tenant Setter CRM + AI Setter brain — Clawd architecture, Claude CLI build (includes testing + rollout)</h3>
 <ul>
 <li class="todo"><span class="box"></span>Clone FFC setter dashboard (Clawd's <code>ffc-setter-dashboard-app</code>) → new Render + Supabase</li>
 <li class="todo"><span class="box"></span>Per-user auth + roles: admin (Michael god-view) / RIA-CCO (own tab only) / setter (all leads, per decision 12-21)</li>
@@ -149,25 +145,10 @@ Refs: <code>ONBOARDING-DELIVERY.md</code>, <code>LIVE-RENDER-IFRAME-SOP.md</code
 <li class="todo"><span class="box"></span>Brain phase 0: comprehension-before-compose + Michael-voice layer on the FFC engine; measure in sims</li>
 <li class="todo"><span class="box"></span>Brain phase 1 (only if phase 0 isn't enough): mission-brief reasoning brain; keep code guards, transcript-truth, approve-mode default, AUTONOMOUS_ALLOWED=false</li>
 <li class="todo"><span class="box"></span>Knowledge pack = RIA FAQ + compliance lines as hot-swappable Supabase row</li>
-<li class="todo"><span class="box"></span>Per-RIA branded view (sellable asset)
+<li class="todo"><span class="box"></span>Per-RIA branded view (sellable asset)</li>
+<li class="todo"><span class="box"></span>Test: adversarial retiree sim personas (skeptical, compliance-probing); assertion gate so the brain can't promise returns/guarantees/tax advice → escalate; CCO-approved language pack from #1; Michael reviews sim runs</li>
+<li class="todo"><span class="box"></span>Ship: GHL webhooks → middleware; human-approve mode on, SEND off until Michael flips it per RIA; first sub-account live; weekly Sheet + billing running; autonomous never without a code change
 Refs: <code>~/.openclaw/workspace/memory/ria-setter-vnext-plan.md</code>, Clawd's <code>ai-setter-system-blueprint</code>, <code>memory/sales-roleplay-platform.md</code> (KB).</li>
-</ul>
-<h3 id="5-sim-personas-compliance-pack">5 · Sim personas + compliance pack</h3>
-<ul>
-<li class="todo"><span class="box"></span>Adversarial retiree personas: high-IQ, skeptical, compliance-probing, "is this a sales pitch", "what returns", "my son-in-law is an advisor"</li>
-<li class="todo"><span class="box"></span>Assertion gate: brain physically cannot promise returns / guarantees / numbers / tax-legal advice → escalate</li>
-<li class="todo"><span class="box"></span>CCO-approved setter language pack loaded (from #1)</li>
-<li class="todo"><span class="box"></span>Sim runs reviewed by Michael; pass bar defined; handoff rate measured
-Refs: Clawd's vnext plan §4 + "escalate = the spine".</li>
-</ul>
-<h3 id="6-ghl-wiring-rollout">6 · GHL wiring + rollout</h3>
-<ul>
-<li class="todo"><span class="box"></span>GHL webhooks → middleware (ACK fast, compute async)</li>
-<li class="todo"><span class="box"></span>Human-approve mode on; SEND off until Michael flips it per RIA</li>
-<li class="todo"><span class="box"></span>First RIA sub-account live on the CRM; setter working it</li>
-<li class="todo"><span class="box"></span>Weekly pipeline Sheet + Billing flow running (<code>BILLING.md</code>)</li>
-<li class="todo"><span class="box"></span>Autonomous never without a code change
-Refs: <code>BILLING.md</code>, <code>ONBOARDING-DELIVERY.md</code> §7–9.</li>
 </ul>
 <h2 id="what-this-project-is-full-breadth">🎯 WHAT THIS PROJECT IS (full breadth)</h2>
 <p>A complete done-for-you delivery + setter system for RIA/HNWA clients, on <strong>GoHighLevel (GHL)</strong>. Each RIA = its own GHL sub-account (location). Our setters work leads across MANY sub-accounts from one clean place; each RIA's CCO logs into just their own gated view; Michael (admin) sees everything.</p>
