@@ -62,7 +62,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
- <span class="kick">Master build brief · 4 steps · checklists</span>
+ <span class="kick">Master build brief · 3 steps · checklists</span>
  <h1>ARKWING · HNWA Delivery System</h1>
  <p>Internal · HNW Acquisition · not for distribution</p>
  <div class="meta">Source: <code style="color:#C9D2E3">HNWA-DELIVERY-SYSTEM-ARKWING.md</code> · rendered 2026-12-21</div>
@@ -74,11 +74,12 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <a class="l2" href="#per-step-checklists-tick-as-we-go">📋 PER-STEP CHECKLISTS (tick as we go)</a>
 <a class="l3" href="#1-content-plan-hormozi-bot-michael-owns-in-his-google-docs">1 · Content plan (Hormozi bot) — Michael owns, in his Google Docs</a>
 <a class="l3" href="#2-ghl-client-snapshot-claude-cli-builds-michael-publishes">2 · GHL client snapshot — Claude CLI builds, Michael publishes</a>
-<a class="l3" href="#3-onboarding-landing-page-warren">3 · Onboarding landing page (Warren)</a>
-<a class="l3" href="#4-multi-tenant-setter-crm-ai-setter-brain-clawd-architecture-claude-cli-build-includes-testing-rollout">4 · Multi-tenant Setter CRM + AI Setter brain — Clawd architecture, Claude CLI build (includes testing + rollout)</a>
+<a class="l3" href="#3-setter-system-multi-tenant-crm-ai-brain-clawd-architecture-claude-cli-build-includes-testing-rollout">3 · Setter system (multi-tenant CRM + AI brain) — Clawd architecture, Claude CLI build (includes testing + rollout)</a>
 <a class="l2" href="#what-this-project-is-full-breadth">🎯 WHAT THIS PROJECT IS (full breadth)</a>
 <a class="l2" href="#multi-tenant-setter-crm-the-spec">🖥️ MULTI-TENANT SETTER CRM — THE SPEC</a>
-<a class="l2" href="#source-of-truth-cross-refs">📎 SOURCE OF TRUTH / CROSS-REFS</a></nav>
+<a class="l2" href="#source-of-truth-cross-refs">📎 SOURCE OF TRUTH / CROSS-REFS</a>
+<a class="l2" href="#archived-michael-2026-12-21-2136-its-3-things-archive-the-others">🗄️ ARCHIVED (Michael 2026-12-21 21:36: &quot;it&#x27;s 3 things, archive the others&quot;)</a>
+<a class="l3" href="#onboarding-landing-page-warren-parked-not-on-the-core-list">Onboarding landing page (Warren) — parked, not on the core list</a></nav>
  <main class="doc"><h3 id="code-word-arkwing">CODE WORD: <strong>ARKWING</strong></h3>
 <blockquote>
 <p>When Michael says <strong>"ARKWING"</strong> (or "search ARKWING"), load THIS file. It is the single source of truth for the whole HNWA delivery/setter build — its full breadth, every piece that must get built, and the order to build it in. Clawd owns the architecture doc (<code>~/.openclaw/workspace/memory/ria-setter-vnext-plan.md</code>); Warren owns the BUILD.</p>
@@ -88,8 +89,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <ol>
 <li>Content plan (Hormozi bot)</li>
 <li>GHL client snapshot</li>
-<li>Onboarding landing page (Warren)</li>
-<li>Multi-tenant Setter CRM + AI Setter brain</li>
+<li>Setter system (multi-tenant CRM + AI brain)</li>
 </ol>
 <h2 id="decisions-michael-2026-12-21-2117">✅ DECISIONS (Michael, 2026-12-21 21:17)</h2>
 <ul>
@@ -110,7 +110,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 <li class="todo"><span class="box"></span>Setter FAQ + objection bullets (SMS language, CCO-approvable)</li>
 <li class="todo"><span class="box"></span>Recording-day checklist + Q&amp;A question bank</li>
 <li class="todo"><span class="box"></span>Compliance cover letter template</li>
-<li class="todo"><span class="box"></span>Michael sends Doc links → Warren saves each as a file → feeds landing-page Content pop-up (#3)
+<li class="todo"><span class="box"></span>Michael sends Doc links → Warren saves each as a file
 Refs: <code>ONBOARDING-DELIVERY.md</code> §3–4 (asset list), Hormozi dumps in <code>memory/</code>.</li>
 </ul>
 <h3 id="2-ghl-client-snapshot-claude-cli-builds-michael-publishes">2 · GHL client snapshot — Claude CLI builds, Michael publishes</h3>
@@ -124,19 +124,7 @@ Refs: <code>ONBOARDING-DELIVERY.md</code> §3–4 (asset list), Hormozi dumps in
 <li class="todo"><span class="box"></span>Save as snapshot "HNWA Client Setter"; spin a test sub-account from it; end-to-end test with Michael's number
 Refs: <code>GHL-SETUP.md</code> §2b, <code>GHL-PLAN.md</code>, <code>FUNNEL-FLOW.md</code> Stage 4.</li>
 </ul>
-<h3 id="3-onboarding-landing-page-warren">3 · Onboarding landing page (Warren)</h3>
-<ul>
-<li class="todo"><span class="box"></span>Page shell on Render (Live-Render-Iframe pattern), HNWA brand book</li>
-<li class="todo"><span class="box"></span>Sections = <code>ONBOARDING-DELIVERY.md</code> timeline: day 0 → intake → compliance → recording day → launch → weekly ops → billing</li>
-<li class="todo"><span class="box"></span>Intake form (logo, headshots, calendar, CCO contact, CRM name, ad account, territory)</li>
-<li class="todo"><span class="box"></span>"Content" button → Drive-style pop-up file browser</li>
-<li class="todo"><span class="box"></span>Pop-up populated from #1 files</li>
-<li class="todo"><span class="box"></span>Recording-day page with the A–F capture list</li>
-<li class="todo"><span class="box"></span>Per-RIA personalisation (slug, name, logo) same as the prospect funnels</li>
-<li class="todo"><span class="box"></span>Linked from the client snapshot welcome email
-Refs: <code>ONBOARDING-DELIVERY.md</code>, <code>LIVE-RENDER-IFRAME-SOP.md</code>, <code>BRAND-BOOK.md</code>, <code>FUNNEL-BUILDER-SOP.md</code>.</li>
-</ul>
-<h3 id="4-multi-tenant-setter-crm-ai-setter-brain-clawd-architecture-claude-cli-build-includes-testing-rollout">4 · Multi-tenant Setter CRM + AI Setter brain — Clawd architecture, Claude CLI build (includes testing + rollout)</h3>
+<h3 id="3-setter-system-multi-tenant-crm-ai-brain-clawd-architecture-claude-cli-build-includes-testing-rollout">3 · Setter system (multi-tenant CRM + AI brain) — Clawd architecture, Claude CLI build (includes testing + rollout)</h3>
 <ul>
 <li class="todo"><span class="box"></span>Clone FFC setter dashboard (Clawd's <code>ffc-setter-dashboard-app</code>) → new Render + Supabase</li>
 <li class="todo"><span class="box"></span>Per-user auth + roles: admin (Michael god-view) / RIA-CCO (own tab only) / setter (all leads, per decision 12-21)</li>
@@ -182,7 +170,21 @@ tabs · password gate · pretty inbox/CRM UI · lead cards · AI suggestions · 
 <li>Warren's existing GHL/onboarding assets: <code>GHL-SETUP.md</code>, <code>GHL-PLAN.md</code>, <code>ONBOARDING-DELIVERY.md</code>, <code>LIVE-RENDER-IFRAME-SOP.md</code></li>
 <li>Board: ONE card "🏗️ HNWA Delivery System" (high priority).</li>
 </ul>
-<p><em>Created 2026-12-21 by Clawd; build order re-sequenced 21:20 by Warren (content moved ahead of the CRM so the landing page isn't empty; Phase-0 spike surfaced as its own step; decisions call made step 1). Warren keeps the BUILD ORDER current as pieces complete.</em></p></main>
+<p><em>Created 2026-12-21 by Clawd; build order re-sequenced 21:20 by Warren (content moved ahead of the CRM so the landing page isn't empty; Phase-0 spike surfaced as its own step; decisions call made step 1). Warren keeps the BUILD ORDER current as pieces complete.</em></p>
+<hr />
+<h2 id="archived-michael-2026-12-21-2136-its-3-things-archive-the-others">🗄️ ARCHIVED (Michael 2026-12-21 21:36: "it's 3 things, archive the others")</h2>
+<h3 id="onboarding-landing-page-warren-parked-not-on-the-core-list">Onboarding landing page (Warren) — parked, not on the core list</h3>
+<ul>
+<li class="todo"><span class="box"></span>Page shell on Render (Live-Render-Iframe pattern), HNWA brand book</li>
+<li class="todo"><span class="box"></span>Sections = <code>ONBOARDING-DELIVERY.md</code> timeline: day 0 → intake → compliance → recording day → launch → weekly ops → billing</li>
+<li class="todo"><span class="box"></span>Intake form (logo, headshots, calendar, CCO contact, CRM name, ad account, territory)</li>
+<li class="todo"><span class="box"></span>"Content" button → Drive-style pop-up file browser</li>
+<li class="todo"><span class="box"></span>Pop-up populated from #1 files</li>
+<li class="todo"><span class="box"></span>Recording-day page with the A–F capture list</li>
+<li class="todo"><span class="box"></span>Per-RIA personalisation (slug, name, logo) same as the prospect funnels</li>
+<li class="todo"><span class="box"></span>Linked from the client snapshot welcome email
+Refs: <code>ONBOARDING-DELIVERY.md</code>, <code>LIVE-RENDER-IFRAME-SOP.md</code>, <code>BRAND-BOOK.md</code>, <code>FUNNEL-BUILDER-SOP.md</code>.</li>
+</ul></main>
 </div>
 <div class="foot">HNW Acquisition · internal working document</div>
 </body></html>
